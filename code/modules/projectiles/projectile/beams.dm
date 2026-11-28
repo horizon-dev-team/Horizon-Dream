@@ -435,7 +435,7 @@
 	shrink_time = 9 SECONDS
 
 // [HORIZON-ADD] GunRework
-/obj/projectile/beam/laser/nasr
+/obj/projectile/beam/laser/esg
 	name = "laser"
 	icon = '_horizon/icons/obj/items/guns/projectiles/projectiles.dmi'
 	icon_state = "laser"

@@ -19,9 +19,9 @@
 	e_cost = LASER_SHOTS(10, STANDARD_CELL_CHARGE)
 	projectile_type = /obj/projectile/beam/laser/siren
 
-/obj/item/ammo_casing/energy/nasr
-	fire_sound = '_horizon/sound/weapons/guns/energy/nasr.wav'
+/obj/item/ammo_casing/energy/esg
+	fire_sound = '_horizon/sound/weapons/guns/energy/esg.wav'
 	select_name = "glue melter"
 	e_cost = LASER_SHOTS(15, STANDARD_CELL_CHARGE)
-	projectile_type = /obj/projectile/beam/laser/nasr
+	projectile_type = /obj/projectile/beam/laser/esg
 // [/HORIZON-ADD]

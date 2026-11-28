@@ -16,6 +16,7 @@
 	var/mob/living/carbon/human/gunner = allocate(/mob/living/carbon/human/consistent)
 	ADD_TRAIT(victim, TRAIT_PIERCEIMMUNE, INNATE_TRAIT) // So the human isn't randomly affected by shrapnel
 	test_gun.never_misfire = TRUE //just in case
+	test_gun.safety_flags &= ~GUN_SAFETY_ENABLED // [HORIZON-EDIT] GunRework - Disable safety for testing
 
 	var/obj/item/ammo_casing/loaded_casing = test_gun.chambered
 	TEST_ASSERT(loaded_casing, "Gun started without round chambered, should be loaded")

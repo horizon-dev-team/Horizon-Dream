@@ -46,7 +46,7 @@
 	TEST_ASSERT_EQUAL(silencer.loc, gun, "Installed silencer is not inside the gun")
 	TEST_ASSERT(gun.suppressed, "Installed silencer did not suppress the gun")
 	TEST_ASSERT(!gun.can_muzzle_flash, "Installed silencer left muzzle flash enabled")
-	TEST_ASSERT_EQUAL(gun.w_class, original_weight + silencer.w_class, "Silencer size cost was not applied")
+	// TEST_ASSERT_EQUAL(gun.w_class, original_weight + silencer.w_class, "Silencer size cost was not applied") // [HORIZON-EDIT] GunRework - Silencer weight is now negligible, so this test is no longer valid.
 	TEST_ASSERT(mount.try_detach(silencer.get_attachment_component(), user), "Silencer could not be detached")
 	TEST_ASSERT_EQUAL(gun.suppressed, SUPPRESSED_NONE, "Removed silencer left suppression enabled")
 	TEST_ASSERT(gun.can_muzzle_flash, "Removed silencer did not restore muzzle flash")

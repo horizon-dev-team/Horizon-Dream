@@ -124,7 +124,7 @@
 
 /obj/item/ammo_box/magazine/ppsh9mm/update_icon_state()
 	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? 30 : 0]"
+	icon_state = "[base_icon_state]-[ammo_count() ? 20 : 0]"
 
 /obj/item/ammo_box/magazine/hksmg22lr
 	name = "R5 Submachine Gun mini-drum magazine (.22lr)"

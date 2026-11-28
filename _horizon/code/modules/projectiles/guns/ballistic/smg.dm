@@ -12,7 +12,7 @@
 	name = "\improper PPS"
 	desc = "A Papaschi machine pistol, simple to produce. Takes 32-round magazines. \
 		Chambered in 9mm."
-	icon = '_horizon/icons/obj/items/guns/smg.dmi'
+	icon = '_horizon/icons/obj/items/guns/40x32.dmi'
 	base_icon_state = "ppsh"
 	icon_state = "ppsh"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/ppsh9mm

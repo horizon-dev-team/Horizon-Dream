@@ -359,34 +359,13 @@
 	..()
 	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 59, 14)
 
-/obj/item/gun/ballistic/rifle/boltaction/hd_gun/remis
-	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
+/obj/item/gun/ballistic/rifle/boltaction/hd_gun/federson
+	name = "\improper Dreaderson \"Brass Rain\" bolt-action rifle"
+	desc = "A bolt-action rifle capable of piercing through armor, and making accurate shots even at a range. It's cursed by having It's own cartridge unfortunately, .276 Dreaderson."
 	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	lefthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
 	righthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_righthand.dmi'
-	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
-	rack_sound_vary = FALSE
-	suppressed = SUPPRESSED_NONE
-	load_sound_vary = FALSE
-	eject_sound_vary = FALSE
-	mag_display = FALSE
-	mag_display_ammo = FALSE
-	empty_indicator = FALSE
-	empty_icon_state = FALSE
-	wielded_inhand_state = TRUE
-	weapon_weight = WEAPON_HEAVY
-	spread_unwielded = 12
-	w_class = WEIGHT_CLASS_BULKY
-	inhand_x_dimension = 32
-	inhand_y_dimension = 32
-	can_be_sawn_off = FALSE
-	can_jam = FALSE
-	safety_flags = NONE
-
-/obj/item/gun/ballistic/rifle/boltaction/hd_gun/remis/federson
-	name = "\improper Dreaderson \"Brass Rain\" bolt-action rifle"
-	desc = "A bolt-action rifle capable of piercing through armor, and making accurate shots even at a range. It's cursed by having It's own cartridge unfortunately, .276 Dreaderson."
+	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 	icon_state = "pedersen"
 	base_icon_state = "pedersen"
 	inhand_icon_state = "pedersen"
@@ -398,9 +377,23 @@
 	bolt_drop_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_boltin.wav'
 	drop_sound = '_horizon/sound/weapons/guns/drop_mediumgun.wav'
 	load_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_load1.wav'
+	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/federson
 	rack_delay = 1
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	rack_sound_vary = FALSE
+	suppressed = SUPPRESSED_NONE
+	load_sound_vary = FALSE
+	eject_sound_vary = FALSE
+	mag_display = FALSE
+	wielded_inhand_state = TRUE
+	weapon_weight = WEAPON_HEAVY
+	spread_unwielded = 12
+	w_class = WEIGHT_CLASS_BULKY
+	can_be_sawn_off = FALSE
+	safety_flags = NONE
 
 //G36
 /obj/item/gun/ballistic/automatic/hd_gun/remis/g36

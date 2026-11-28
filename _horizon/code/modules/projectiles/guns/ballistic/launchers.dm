@@ -5,7 +5,7 @@
 	dry_fire_sound = '_horizon/sound/weapons/guns/empty.wav'
 	carry_weight = 2.5 KILOGRAMS
 
-/obj/item/gun/ballistic/shotgun/grenadelauncher/hd_gun/batata
+/obj/item/gun/ballistic/revolver/grenadelauncher/hd_gun/batata
 	name = "40mm Batata Frita explosive fragmentation launcher"
 	desc = "A pump-operated grenade launcher that filled the need for yet another firearm instead of an important invention or update."
 	icon = '_horizon/icons/obj/items/guns/48x32.dmi'

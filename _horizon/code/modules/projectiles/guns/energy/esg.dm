@@ -14,12 +14,13 @@
 	vary_fire_sound = FALSE
 	slot_flags = ITEM_SLOT_BELT
 	weapon_weight = WEAPON_LIGHT
-	wielded_inhand_state = FALSE
+	wielded_inhand_state = TRUE
 	empty_icon_state = FALSE
 	inhand_icon_state = "ESG"
 	icon_state = "ESG"
 	base_icon_state = "ESG"
-	cell_type = /obj/item/stock_parts/power_store/cell
+	cell_type = /obj/item/stock_parts/power_store/cell/weapon
+	accepted_cell_type = /obj/item/stock_parts/power_store/cell/weapon
 	charge_delay = 15
 	ammo_type = list(/obj/item/ammo_casing/energy/esg)
 	custom_materials = list(/datum/material/uranium=10000, \
@@ -37,9 +38,8 @@
 	selfcharge = TRUE
 	custom_price = 100000
 	gunshot_animation_information = list(
-		"icon_state" = "energyshot", \
 		"pixel_x" = 16, \
-		"pixel_y" = 2,
+		"pixel_y" = 0,
 		)
 	recoil_animation_information = list(
 		"recoil_angle_upper" = -15, \

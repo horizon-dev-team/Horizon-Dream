@@ -5,12 +5,10 @@
 	icon = '_horizon/icons/obj/items/guns/energy.dmi'
 	icon_state = "plasmarifle"
 	base_icon_state = "plasmarifle"
-	lefthand_file = '_horizon/icons/obj/items/guns/inhands/64x64_lefthand.dmi'
-	righthand_file = '_horizon/icons/obj/items/guns/inhands/64x64_righthand.dmi'
+	lefthand_file = '_horizon/icons/obj/items/guns/inhands/energy_lefthand.dmi'
+	righthand_file = '_horizon/icons/obj/items/guns/inhands/energy_righthand.dmi'
 	inhand_icon_state = "plasmarifle"
 	wielded_inhand_state = TRUE
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
 	fire_sound = '_horizon/sound/weapons/guns/energy/siren.wav'
 	safety_off_sound = '_horizon/sound/weapons/guns/energy/siren_safetyoff.wav'
@@ -36,11 +34,13 @@
 	weapon_weight = WEAPON_HEAVY
 	burst_size = 2
 	carry_weight = 5 KILOGRAMS
-	gunshot_animation_information = list("icon_state" = "boltshot", \
-						"pixel_x" = 28, \
-						"pixel_y" = 13)
-	recoil_animation_information = list("recoil_angle_upper" = -15, \
-						"recoil_angle_lower" = -25)
+	gunshot_animation_information = list(
+		"icon_state" = "boltshot", \
+		"pixel_x" = 18, \
+		"pixel_y" = 3)
+	recoil_animation_information = list(
+		"recoil_angle_upper" = -15, \
+		"recoil_angle_lower" = -25)
 
 /obj/item/gun/energy/hd_gun/heavy_plasma/siren/Initialize(mapload)
 	. = ..()

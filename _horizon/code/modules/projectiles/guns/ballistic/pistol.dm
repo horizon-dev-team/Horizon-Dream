@@ -1,5 +1,8 @@
 // Base for all hd_gun pistols: family-wide sounds and stats.
 /obj/item/gun/ballistic/automatic/pistol/hd_gun
+	name = "\improper pistol of unknown origin"
+	desc = "A 9mm pistol of unknown origin."
+	abstract_type = /obj/item/gun/ballistic/automatic/pistol/hd_gun
 	fire_delay = 1
 	carry_weight = 1 KILOGRAMS
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'

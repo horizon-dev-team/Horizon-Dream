@@ -19,28 +19,35 @@
 /obj/item/ammo_casing/shotgun/milspec
 	name = "shotgun milspec slug"
 	desc = "A 12 gauge milspec lead slug."
+	icon_state = "12g-spec"
+	base_icon_state = "12g-spec"
+	//world_icon_state = "12g-spec"
+	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec
 	projectile_type = /obj/projectile/bullet/shotgun_slug/milspec
 
 /obj/item/ammo_casing/shotgun/executioner
 	name = "executioner slug"
 	desc = "A 12 gauge lead slug purpose built to annihilate flesh on impact."
-	icon_state = "12g-stun"
-	base_icon_state = "12g-stun"
-	world_icon_state = "12g-stun"
+	icon_state = "12g-slug-flash"
+	base_icon_state = "12g-slug-flash"
+	//world_icon_state = "12g-slug-flash"
 	projectile_type = /obj/projectile/bullet/shotgun_slug/executioner
 
 /obj/item/ammo_casing/shotgun/pulverizer
 	name = "pulverizer slug"
 	desc = "A 12 gauge lead slug purpose built to annihilate bones on impact."
-	icon_state = "12g-stun"
-	base_icon_state = "12g-stun"
-	world_icon_state = "12g-stun"
+	icon_state = "12g-slug-break"
+	base_icon_state = "12g-slug-break"
+	//world_icon_state = "12g-slug-break"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/pulverizer
 	projectile_type = /obj/projectile/bullet/shotgun_slug/pulverizer
 
 /obj/item/ammo_casing/shotgun/beanbag
 	name = "beanbag slug"
 	desc = "A weak beanbag slug for riot control."
+	icon_state = "12g-beanbag"
+	base_icon_state = "12g-beanbag"
+	//world_icon_state = "12g-beanbag"
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3)
 	projectile_type = /obj/projectile/bullet/shotgun_beanbag
 
@@ -94,20 +101,27 @@
 	desc = "A delicate device which can be loaded into a shotgun. The primer acts as a button which triggers the gain medium and fires a powerful \
 	energy blast. While the heat and power drain limit it to one use, it can still allow an operator to engage targets that ballistic ammunition \
 	would have difficulty with."
-	icon_state = "pshell"
+	icon_state = "12g-pulse"
+	base_icon_state = "12g-pulse"
+	//world_icon_state = "12g-pulse"
 	projectile_type = /obj/projectile/beam/laser/pulse/shotgun
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 0.8, /datum/material/glass = SHEET_MATERIAL_AMOUNT * 0.65, /datum/material/uranium = SMALL_MATERIAL_AMOUNT * 0.6)
 
 /obj/item/ammo_casing/shotgun/frag12
 	name = "FRAG-12 slug"
 	desc = "A high explosive breaching round for a 12 gauge shotgun."
-	icon_state = "heshell"
+	icon_state = "frag12"
+	base_icon_state = "frag12"
+	//world_icon_state = "frag12"
 	projectile_type = /obj/projectile/bullet/shotgun_frag12
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3, /datum/material/glass = SMALL_MATERIAL_AMOUNT * 2)
 
 /obj/item/ammo_casing/shotgun/buckshot
 	name = "buckshot shell"
 	desc = "A 12 gauge buckshot shell."
+	icon_state = "12g-buckshot"
+	base_icon_state = "12g-buckshot"
+	world_icon_state = "12g-buckshot"
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_buckshot
 	pellets = 6
 	variance = 15
@@ -134,6 +148,9 @@
 /obj/item/ammo_casing/shotgun/rubbershot
 	name = "rubber shot"
 	desc = "A shotgun casing filled with densely-packed rubber balls, used to incapacitate crowds from a distance."
+	icon_state = "12g-rubber"
+	base_icon_state = "12g-rubber"
+	//world_icon_state = "12g-rubber"
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_rubbershot
 	pellets = 6
 	variance = 15
@@ -143,7 +160,9 @@
 /obj/item/ammo_casing/shotgun/incapacitate
 	name = "custom incapacitating shot"
 	desc = "A shotgun casing filled with... something. used to incapacitate targets."
-	icon_state = "bountyshell"
+	icon_state = "12g-taser"
+	base_icon_state = "12g-taser"
+	//world_icon_state = "12g-taser"
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_incapacitate
 	pellets = 12//double the pellets, but half the stun power of each, which makes this best for just dumping right in someone's face.
 	variance = 25
@@ -157,7 +176,6 @@
 	base_icon_state = "flechette"
 	world_icon_state = "flechette"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/flechette
-	// [HORIZON-EDIT] GunRework
 	projectile_type = /obj/projectile/bullet/pellet/flechette
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3, /datum/material/glass = SMALL_MATERIAL_AMOUNT * 2)
 	pellets = 8
@@ -171,9 +189,8 @@
 		Looks like a donk-pocket! Tastes like death!"
 	icon_state = "flechette-donk"
 	base_icon_state = "flechette-donk"
-	world_icon_state = "12g-stun"
+	//world_icon_state = "flechette-donk"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/donk
-	// [HORIZON-EDIT] GunRework
 	projectile_type = /obj/projectile/bullet/pellet/flechette/donk
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3, /datum/material/plastic = SMALL_MATERIAL_AMOUNT * 2)
 	pellets = 5
@@ -281,9 +298,9 @@
 	name =  "Consumidor de Buceta 4 guage slug"
 	desc = "A 4 gauge destructive slug designed with the purpose of destroying armored structures at a range. \
 		But It can destroy flesh, too."
-	icon_state = "8g"
-	base_icon_state = "8g"
-	world_icon_state = "8g"
+	icon_state = "4g"
+	base_icon_state = "4g"
+	world_icon_state = "4g"
 	caliber = CALIBER_KS23
 	projectile_type = /obj/projectile/bullet/shotgun_bolas
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
@@ -291,9 +308,9 @@
 /obj/item/ammo_casing/shotgun/bolas/buckshot
 	name = "Estuprador-3 4 gauge buckshot"
 	desc = "A 4 gauge anti-personnel buckshot shell for the sole purpose of completely fucking obliterating soft tissue from close range."
-	icon_state = "8g"
-	base_icon_state = "8g"
-	world_icon_state = "8g"
+	icon_state = "4g-buckshot"
+	base_icon_state = "4g-buckshot"
+	world_icon_state = "4g"
 	caliber = CALIBER_KS23
 	pellets = 10
 	variance = 10

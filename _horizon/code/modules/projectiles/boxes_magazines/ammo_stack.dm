@@ -347,7 +347,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun
-	name = "12 gauge buckshot"
+	name = "12g buckshot"
 	icon_state = "12g-slug-1"
 	base_icon_state = "12g-slug"
 	world_icon_state = "12g-slug"
@@ -358,20 +358,18 @@
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/loaded
 	start_empty = FALSE
 
-/*
-/obj/item/ammo_box/magazine/ammo_stack/shotgun/
-	name = "10 gauge buckshot"
-	icon_state = "10g-1"
-	base_icon_state = "10g"
-	world_icon_state = "10g"
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec
+	name = "12g military special"
+	icon_state = "12g-spec-1"
+	base_icon_state = "12g-spec"
+	world_icon_state = "12g-spec"
+	ammo_type = /obj/item/ammo_casing/shotgun/milspec
 
-/obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas/loaded
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec/loaded
 	start_empty = FALSE
-*/
-
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/flechette
-	name = "12 gauge flechette shells"
+	name = "12g flechette shells"
 	desc = "A stack of 12 gauge flechette shells."
 	icon_state = "flechette-1"
 	base_icon_state = "flechette"
@@ -379,7 +377,7 @@
 	ammo_type = /obj/item/ammo_casing/shotgun/flechette
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/donk
-	name = "12 gauge flechette shells"
+	name = "12g flechette shells"
 	desc = "A stack of 12 gauge flechette shells."
 	icon_state = "flechette-donk-1"
 	base_icon_state = "flechette-donk"
@@ -387,7 +385,7 @@
 	ammo_type = /obj/item/ammo_casing/shotgun/flechette/donk
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/ion
-	name = "12 gauge ion shells"
+	name = "12g ion shells"
 	desc = "A stack of 12 gauge ion shells."
 	icon_state = "12g-ion-1"
 	base_icon_state = "12g-ion"
@@ -395,21 +393,21 @@
 	ammo_type = /obj/item/ammo_casing/shotgun/ion
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/pulverizer
-	name = "12 gauge buckshot"
+	name = "12g buckshot"
 	icon_state = "12g-stun-1"
 	base_icon_state = "12g-stun"
 	world_icon_state = "12g-stun"
 	ammo_type = /obj/item/ammo_casing/shotgun/pulverizer
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/incendiary
-	name = "12 gauge buckshot"
+	name = "12g buckshot"
 	icon_state = "12g-hell-1"
 	base_icon_state = "12g-hell"
 	world_icon_state = "12g-hell"
 	ammo_type = /obj/item/ammo_casing/shotgun/incendiary
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/dragonsbreath
-	name = "12 gauge dragonsbreath shells"
+	name = "12g dragonsbreath shells"
 	icon_state = "12g-dragon-1"
 	base_icon_state = "12g-dragon"
 	world_icon_state = "12g-dragon"
@@ -419,7 +417,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
-	name = "4 gauge buckshot"
+	name = "4g buckshot"
 	icon_state = "8g-1"
 	base_icon_state = "8g"
 	world_icon_state = "8g"

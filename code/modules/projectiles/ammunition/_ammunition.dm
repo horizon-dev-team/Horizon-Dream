@@ -52,7 +52,7 @@
 	/// Icon used for the casing while it lies on the floor (world_icon element swaps to it outside inventories).
 	var/world_icon = '_horizon/icons/obj/items/ammo/casings_world.dmi'
 	/// Icon state used for the world sprite. "-live" is appended while the casing still holds a projectile.
-	var/world_icon_state = "s-casing"
+	var/world_icon_state = "pistol-brass-empty"
 	/// Ammo stack type two of these casings merge into when clicked together.
 	var/obj/item/ammo_box/magazine/stack_type
 // [/HORIZON-ADD]
@@ -153,10 +153,10 @@
 		damage_values += stamina_damage
 	var/damage_and_pellets = "[damage_values.Join("<br>")]"
 	if(pellets > 1)
-		damage_and_pellets = "<table style='border-collapse:collapse;'><tr><td style='padding:0; vertical-align:middle;'>[damage_values.Join("<br>")]</td><td style='padding:0 0 0 2px; vertical-align:middle;'>×[pellets]</td></tr></table>"
+		damage_and_pellets = "<table style='border-collapse:collapse;'><tr><td style='padding:0; vertical-align:middle;'>[damage_values.Join("<br>")]</td><td style='padding:0 0 0 2px; vertical-align:middle;'>x[pellets]</td></tr></table>"
 	. += "<tr><td><b>Damage:</b></td><td>[damage_and_pellets]</td></tr>"
 	if(initial_penetration)
-		. += "<tr><td><b>Penetration:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "")] [initial_penetration]%</td></tr>" // ПОСТАВЬ НОРМАЛЬНУЮ ИКОНКУ А НЕ ЗАГЛУШКУ!!!
+		. += "<tr><td><b>Penetration:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "PENITRATION")] [initial_penetration]%</td></tr>"
 
 /// reset the icon the world_icon element swapped away from.
 /obj/item/ammo_casing/update_icon(updates)
@@ -166,7 +166,7 @@
 /// world sprite proc for the world_icon element.
 /obj/item/ammo_casing/proc/update_icon_world()
 	icon = world_icon
-	icon_state = "[world_icon_state][loaded_projectile ? "-live" : ""]"
+	icon_state = "[initial(world_icon_state)][!loaded_projectile ? "-empty" : null]"
 	return UPDATE_ICON_STATE | UPDATE_OVERLAYS
 // [/HORIZON-ADD]
 

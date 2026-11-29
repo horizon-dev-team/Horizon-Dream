@@ -27,7 +27,9 @@
 						/datum/material/titanium=75000, \
 						/datum/material/glass=5000)
 	modifystate = FALSE
-	automatic_charge_overlays = FALSE
+	automatic_charge_overlays = TRUE
+	shaded_charge = TRUE
+	charge_sections = 4
 	single_shot_type_overlay = FALSE
 	display_empty = TRUE
 	can_select = FALSE
@@ -46,14 +48,20 @@
 		"recoil_angle_lower" = -30
 		)
 
-/obj/item/gun/energy/hd_gun/esg/process(delta_time)
-	if(selfcharge && cell && cell.percent() < 100)
-		charge_timer += delta_time
-		if(charge_timer < charge_delay)
-			return
-		charge_timer = 0
-		cell.give(500)
-		if(!chambered)
-			recharge_newshot(TRUE)
-		flick("nasr_reload", src)
-		playsound(src, '_horizon/sound/weapons/guns/energy/esgcharge.wav', 30, FALSE)
+/obj/item/gun/energy/hd_gun/esg/update_overlays()
+	display_empty = !cell
+	. = ..()
+	if(!display_empty)
+		. += emissive_appearance(icon, "esg-emissive", src, alpha = src.alpha)
+
+/obj/item/gun/energy/hd_gun/esg/Initialize(mapload)
+	. = ..()
+	update_icon(UPDATE_OVERLAYS)
+
+/obj/item/gun/energy/hd_gun/esg/worn_overlays(mutable_appearance/standing, isinhands, icon_file)
+	. = ..()
+	var/emissive_state = HAS_TRAIT(src, TRAIT_WIELDED) ? "ESG_wielded" : "ESG"
+	if(!display_empty)
+		. += emissive_appearance(icon_file, "[emissive_state]-emissive", src, alpha = src.alpha)
+	else
+		. += mutable_appearance(icon_file, "[emissive_state]_empty")

@@ -52,7 +52,7 @@
 	/// Icon used for the casing while it lies on the floor (world_icon element swaps to it outside inventories).
 	var/world_icon = '_horizon/icons/obj/items/ammo/casings_world.dmi'
 	/// Icon state used for the world sprite. "-live" is appended while the casing still holds a projectile.
-	var/world_icon_state = "pistol-brass-empty"
+	var/world_icon_state = "pistol-brass"
 	/// Ammo stack type two of these casings merge into when clicked together.
 	var/obj/item/ammo_box/magazine/stack_type
 // [/HORIZON-ADD]

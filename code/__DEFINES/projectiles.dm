@@ -95,6 +95,8 @@
 #define CALIBER_500 ".500 magnum"
 /// Caliber of the Federson bolt-action rifles (.276 Federson).
 #define CALIBER_276 ".276 Federson"
+/// Caliber of the railgun: caseless ferromagnetic rods, accelerated by the gun's power cell.
+#define CALIBER_FERRO_LANCE "ferromagnetic lance"
 // [/HORIZON-ADD]
 
 /// For gunpoints, how many tiles around the target the shooter can roam without losing their shot

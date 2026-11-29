@@ -426,3 +426,12 @@
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas/loaded
 	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/ferromagnetic_lance
+	name = "ferromagnetic lances"
+	icon_state = "lance-1"
+	base_icon_state = "lance"
+	world_icon_state = "lance"
+	caliber = CALIBER_FERRO_LANCE
+	max_ammo = 10
+	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance

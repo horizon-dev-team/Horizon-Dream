@@ -1,4 +1,6 @@
 /obj/item/gun/ballistic/automatic/hd_gun
+	inhand_icon_state = "generic"
+	worn_icon_state = "generic"
 	pickup_sound = '_horizon/sound/weapons/guns/generic_draw.wav'
 	dry_fire_sound = '_horizon/sound/weapons/guns/empty.wav'
 	carry_weight = 2.5 KILOGRAMS

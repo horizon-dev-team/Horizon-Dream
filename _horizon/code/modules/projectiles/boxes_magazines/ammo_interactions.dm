@@ -78,7 +78,8 @@
 	to_chat(user, span_notice("You stack \the [hand_casing] with \a [chosen] from \the [src]."))
 	return ITEM_INTERACT_SUCCESS
 
-/obj/item/ammo_box/attack_hand(mob/user, list/modifiers)
+/// Right-click takes a round out, left-click just picks the box up.
+/obj/item/ammo_box/attack_hand_secondary(mob/user, list/modifiers)
 	if(loc == user && !istype(src, /obj/item/ammo_box/magazine/recharge))
 		var/obj/item/ammo_casing/round = get_round()
 		if(round)
@@ -88,5 +89,5 @@
 			playsound(src, 'sound/items/weapons/gun/general/mag_bullet_insert.ogg', 60, TRUE)
 			to_chat(user, span_notice("You remove a [casing_phrasing] from [src]!"))
 			update_appearance()
-			return TRUE
+			return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 	return ..()

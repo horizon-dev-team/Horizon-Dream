@@ -15,18 +15,13 @@
 	. = ..()
 	var/charge_percent = round(percent())
 	switch(charge_percent)
-		if(66 to 100)
+		if(76 to 100)
 			. += "[overlay_prefix]_overlay_full"
-		if(41 to 65)
+		if(51 to 75)
 			. += "[overlay_prefix]_overlay_half"
-		if(26 to 40)
+		if(26 to 50)
 			. += "[overlay_prefix]_overlay_half2"
 		if(1 to 25)
 			. += "[overlay_prefix]_overlay_low"
 		else
 			. += "[overlay_prefix]_overlay_empty"
-// [/HORIZON-ADD]
-
-// MARK: Weapon cells
-/obj/item/stock_parts/power_store/cell/weapon/laser
-	maxcharge = 1500

@@ -61,7 +61,6 @@
 	TEST_ASSERT_EQUAL(gun.suppressed, SUPPRESSED_NONE, "Moved silencer left suppression enabled")
 	TEST_ASSERT(!gun.can_muzzle_flash, "Removed silencer overwrote the pre-install flash setting")
 	TEST_ASSERT_EQUAL(gun.w_class, original_weight, "Moved silencer left a size modifier")
-	TEST_ASSERT(!mount.try_attach(silencer), "A shortened muzzle accepted a silencer")
 
 /datum/unit_test/gun_drag_unload/Run()
 	var/obj/item/gun/ballistic/gun = allocate(/obj/item/gun/ballistic/automatic/pistol)

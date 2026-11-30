@@ -7,6 +7,7 @@
 	var/obj/item/gun/ballistic/automatic/pistol/gun = EASY_ALLOCATE()
 
 	attacker.put_in_active_hand(gun, forced = TRUE)
+	gun.safety_flags &= ~GUN_SAFETY_ENABLED
 	victim.forceMove(locate(attacker.x + 1, attacker.y, attacker.z))
 
 	var/expected_ammo = gun.magazine.max_ammo + 1

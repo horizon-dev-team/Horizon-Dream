@@ -113,6 +113,59 @@
 	/// What this gun says when it's gonna shoot inside mail.
 	var/about_to_shoot_inside_mail_text = "Its trigger is already pulled!"
 
+// [HORIZON-ADD] GunRework
+	/// Flags related to gun safety
+	var/safety_flags = GUN_SAFETY_FLAGS_DEFAULT
+	/// Sound when safety is toggled on
+	var/safety_on_sound = '_horizon/sound/weapons/guns/safety1.ogg'
+	/// Sound when safety is toggled off
+	var/safety_off_sound = '_horizon/sound/weapons/guns/safety1.ogg'
+	/// Mouse pointer icon when holding this gun while the safety is disabled
+	var/mouse_pointer_icon = '_horizon/icons/effects/mouse_pointers/weapon_pointer.dmi'
+	/// Does the gun have a unique icon_state when nothing is chambered?
+	var/empty_icon_state = FALSE
+
+	/// Does the gun have unique inhands when wielded?
+	var/wielded_inhand_state = FALSE
+	/// Does the inhand state get modifier when sawn?
+	var/sawn_inhand_state = FALSE
+	/// NO FULL AUTO IN BUILDINGS!
+	var/full_auto = FALSE
+	/// Extra random spread when firing this gun without a two-handed grip. 0 = no penalty.
+	var/spread_unwielded = 0
+
+	// Folding stock variables
+	/// Allows the gun's stock to be folded and unfolded.
+	var/foldable = FALSE
+	/// Whether the stock is folded or not.
+	var/folded = TRUE
+	/// The sound it makes when you fold a stock
+	var/fold_open_sound = '_horizon/sound/weapons/guns/stock_open.ogg'
+	/// The sound it makes when you unfold a stock.
+	var/fold_close_sound = '_horizon/sound/weapons/guns/stock_close.ogg'
+	/// Every time you fiddle with the stock
+	var/fiddle = '_horizon/sound/weapons/guns/safety2.ogg'
+
+	// ~Attachment system
+	/// slot -> how many attachments fit in it. Null means the gun takes no attachments and gets no attachment mount.
+	var/list/attachment_slots = ATTACHMENT_DEFAULT_SLOTS
+	/// slot -> list("x" = n, "y" = n): where the overlay of an attachment in that slot goes.
+	var/list/attachment_offsets = list(ATTACHMENT_SLOT_RAIL = list("x" = 17, "y" = 17))
+	var/list/default_attachments = null
+	/// Whitelist of item types (and subtypes) this gun accepts, on top of having a slot for them. Null accepts any.
+	var/list/valid_attachments = null
+	var/bayonet_overlay = "bayonet"
+
+	// ~Firing animations
+	/// If set, shows a gunshot overlay when firing. Format: list("icon" = ..., "icon_state" = ..., "pixel_x" = ..., "pixel_y" = ..., "duration" = ..., "inactive_when_suppressed" = TRUE/FALSE)
+	var/list/gunshot_animation_information = null
+	/// If set, plays a recoil animation when firing. Format: list("recoil_angle_upper" = ..., "recoil_angle_lower" = ..., "recoil_speed" = ..., "return_speed" = ...)
+	var/list/recoil_animation_information = null
+	/// If set, applies client-side camera recoil when firing. Format: list("strength" = ..., "duration" = ..., "easing" = ...)
+	var/list/client_recoil_animation_information = null
+	var/doing_recoil_burst_animation = FALSE
+// [/HORIZON-ADD]
+
 	/// Cooldown for the visible message sent from gun flipping.
 	COOLDOWN_DECLARE(flip_cooldown)
 
@@ -122,9 +175,8 @@
 		pin = new pin
 		pin.gun_insert(new_gun = src, starting = TRUE)
 
-	// [HORIZON-ADD] GunRework
-	add_attachment_slots()
-	// [/HORIZON-ADD]
+
+	add_attachment_slots() // [HORIZON-ADD] GunRework
 	add_seclight_point()
 	add_bayonet_point()
 	add_deep_lore()
@@ -873,60 +925,6 @@
 #undef DUALWIELD_PENALTY_EXTRA_MULTIPLIER
 
 // [HORIZON-ADD] GunRework
-// Safety, folding stocks, full auto, wielded in-hand sprites, unwielded
-// spread, attachment slots and firing animations.
-/obj/item/gun
-	/// Flags related to gun safety
-	var/safety_flags = GUN_SAFETY_FLAGS_DEFAULT
-	/// Sound when safety is toggled on
-	var/safety_on_sound = '_horizon/sound/weapons/guns/safety1.ogg'
-	/// Sound when safety is toggled off
-	var/safety_off_sound = '_horizon/sound/weapons/guns/safety1.ogg'
-	/// Mouse pointer icon when holding this gun while the safety is disabled
-	var/mouse_pointer_icon = '_horizon/icons/effects/mouse_pointers/weapon_pointer.dmi'
-	/// Does the gun have a unique icon_state when nothing is chambered?
-	var/empty_icon_state = FALSE
-
-	/// Does the gun have unique inhands when wielded?
-	var/wielded_inhand_state = FALSE
-	/// Does the inhand state get modifier when sawn?
-	var/sawn_inhand_state = FALSE
-	/// NO FULL AUTO IN BUILDINGS!
-	var/full_auto = FALSE
-	/// Extra random spread when firing this gun without a two-handed grip. 0 = no penalty.
-	var/spread_unwielded = 0
-
-	// Folding stock variables
-	/// Allows the gun's stock to be folded and unfolded.
-	var/foldable = FALSE
-	/// Whether the stock is folded or not.
-	var/folded = TRUE
-	/// The sound it makes when you fold a stock
-	var/fold_open_sound = '_horizon/sound/weapons/guns/stock_open.ogg'
-	/// The sound it makes when you unfold a stock.
-	var/fold_close_sound = '_horizon/sound/weapons/guns/stock_close.ogg'
-	/// Every time you fiddle with the stock
-	var/fiddle = '_horizon/sound/weapons/guns/safety2.ogg'
-
-	// ~Attachment system
-	/// slot -> how many attachments fit in it. Null means the gun takes no attachments and gets no attachment mount.
-	var/list/attachment_slots = ATTACHMENT_DEFAULT_SLOTS
-	/// slot -> list("x" = n, "y" = n): where the overlay of an attachment in that slot goes.
-	var/list/attachment_offsets = list(ATTACHMENT_SLOT_RAIL = list("x" = 17, "y" = 17))
-	var/list/default_attachments = null
-	/// Whitelist of item types (and subtypes) this gun accepts, on top of having a slot for them. Null accepts any.
-	var/list/valid_attachments = null
-	var/bayonet_overlay = "bayonet"
-
-	// ~Firing animations
-	/// If set, shows a gunshot overlay when firing. Format: list("icon" = ..., "icon_state" = ..., "pixel_x" = ..., "pixel_y" = ..., "duration" = ..., "inactive_when_suppressed" = TRUE/FALSE)
-	var/list/gunshot_animation_information = null
-	/// If set, plays a recoil animation when firing. Format: list("recoil_angle_upper" = ..., "recoil_angle_lower" = ..., "recoil_speed" = ..., "return_speed" = ...)
-	var/list/recoil_animation_information = null
-	/// If set, applies client-side camera recoil when firing. Format: list("strength" = ..., "duration" = ..., "easing" = ...)
-	var/list/client_recoil_animation_information = null
-	var/doing_recoil_burst_animation = FALSE
-
 /obj/item/gun/update_icon(updates)
 	. = ..()
 	if(wielded_inhand_state)

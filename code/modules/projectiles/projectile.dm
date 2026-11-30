@@ -5,7 +5,7 @@
 
 /obj/projectile
 	name = "projectile"
-	icon = '_horizon/icons/obj/items/guns/projectiles/projectiles.dmi' // [HORIZON-EDIT] GunRework
+	icon = '_horizon/icons/obj/items/guns/projectiles/projectiles.dmi' // [HORIZON-EDIT] GunRework - before 'icons/obj/weapons/guns/projectiles.dmi'
 	icon_state = "bullet"
 	abstract_type = /obj/projectile
 	density = FALSE

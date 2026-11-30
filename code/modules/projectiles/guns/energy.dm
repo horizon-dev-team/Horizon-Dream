@@ -368,7 +368,7 @@
 			user.visible_message(span_suicide("[user] melts [user.p_their()] face off with [src]!"))
 			playsound(loc, fire_sound, 50, TRUE, -1)
 			var/obj/item/ammo_casing/energy/shot = ammo_type[select]
-			cell?.use(shot.e_cost) // [HORIZON-EDIT] GunRework: the cell can be ejected during the sleep
+			cell.use(shot.e_cost) // [HORIZON-EDIT] GunRework: the cell can be ejected during the sleep
 			update_appearance()
 			return FIRELOSS
 		else

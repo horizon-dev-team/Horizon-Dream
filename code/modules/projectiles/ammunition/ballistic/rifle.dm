@@ -287,7 +287,7 @@
 	desc = "A 7.62x54R bullet casing."
 	icon_state = "c762"
 	base_icon_state = "c762"
-	world_icon_state = "762-casing"
+	world_icon_state = "rifle-brass"
 	caliber = CALIBER_54R
 	projectile_type = /obj/projectile/bullet/a762svd
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a762svd
@@ -295,7 +295,7 @@
 /obj/item/ammo_casing/a762svd/ap
 	name = "7.62x54R black-tip bullet casing"
 	desc = "A 7.62x54R black-tip bullet casing."
-	world_icon_state = "762b-casing"
+	world_icon_state = "rifle-brass-ap"
 	caliber = CALIBER_54R
 	projectile_type = /obj/projectile/bullet/a762svd/ap
 

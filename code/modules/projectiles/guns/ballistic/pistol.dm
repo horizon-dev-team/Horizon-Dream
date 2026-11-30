@@ -282,11 +282,11 @@
 	suppressor_x_offset = 11
 	carry_weight = 1.5 KILOGRAMS
 	full_auto = TRUE
-// [/HORIZON-EDIT]
 
-/obj/item/gun/ballistic/automatic/pistol/aps/add_attachment_slots() // [HORIZON-ADD] GunRework
+/obj/item/gun/ballistic/automatic/pistol/aps/add_attachment_slots()
 	..()
 	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 27, 17)
+// [/HORIZON-EDIT]
 
 /obj/item/gun/ballistic/automatic/pistol/stickman
 	name = "flat gun"

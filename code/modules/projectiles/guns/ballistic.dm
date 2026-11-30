@@ -129,8 +129,7 @@
 
 	// [HORIZON-ADD] GunRework
 	// break action / cylinder support
-	/// Whether the bolt drop sound should vary in pitch (upstream has
-	/// bolt_drop_sound/volume but no vary toggle).
+	/// Whether the bolt drop sound should vary in pitch
 	var/bolt_drop_sound_vary = FALSE
 	/// Wording for the cylinder, for break action guns
 	var/cylinder_wording = "cylinder"
@@ -149,7 +148,7 @@
 	/// Whether unracking sound should vary
 	var/unrack_sound_vary = TRUE
 
-	// Gun internal magazine modification (caliber modding, EFN parity) //
+	// Gun internal magazine modification
 	///Can we modify our ammo type in this gun's internal magazine? (screwdriver tinkering, see _horizon guns/_ballistic.dm)
 	var/can_modify_ammo = FALSE
 	///our initial ammo type. Should match initial caliber, but a bit of redundency doesn't hurt.
@@ -265,8 +264,8 @@
  * It contains extra breaks for the sake of presentation
  *
  **/
+// [HORIZON-EDIT] Chamber pressure line (was in examine)
 /obj/item/gun/ballistic/proc/add_notes_ballistic()
-	// [HORIZON-EDIT] Chamber pressure line (was in examine)
 	var/pressure_readout = "an indescribable"
 	switch(pressure_threshold)
 		if(-INFINITY to AMMO_CASING_PRESSURE_LOW)
@@ -282,6 +281,7 @@
 		return "[pressure_line]\n[chambered.add_notes_ammo()]"
 	else // we have a very expensive mechanical paperweight.
 		return "[pressure_line]\nThe lack of magazine and usable cartridge in chamber makes its usefulness questionable, at best."
+// [/HORIZON-EDIT]
 
 /obj/item/gun/ballistic/vv_edit_var(vname, vval)
 	. = ..()
@@ -298,6 +298,7 @@
 		icon_state = "[icon_state]_uncocked"
 	if(cylinder_open && cylinder_shows_open)
 		icon_state = "[icon_state]_open"
+	// [/HORIZON-ADD]
 
 // [HORIZON-EDIT] GunRework
 /obj/item/gun/ballistic/update_overlays()
@@ -461,7 +462,6 @@
 ///Used to chamber a new round and eject the old one
 /obj/item/gun/ballistic/proc/chamber_round(spin_cylinder = TRUE, replace_new_round)
 	// [HORIZON-ADD] GunRework: break action guns rotate their cylinder
-	// instead of running the magazine chambering.
 	if(bolt_type == BOLT_TYPE_BREAK_ACTION)
 		if(!magazine)
 			return
@@ -486,6 +486,7 @@
 		if(replace_new_round && chambered)
 			magazine.give_round(new chambered.type)
 		return
+	// [/HORIZON-ADD]
 	if (chambered || !magazine)
 		return
 	if (magazine.ammo_count())
@@ -531,6 +532,7 @@
 			playsound(src, unrack_sound, unrack_sound_volume, unrack_sound_vary)
 		update_appearance()
 		return
+	// [/HORIZON-ADD]
 	if (bolt_type == BOLT_TYPE_NO_BOLT) //If there's no bolt, nothing to rack
 		return
 	if (bolt_type == BOLT_TYPE_OPEN)
@@ -595,27 +597,30 @@
 			balloon_alert(user, "[magazine_wording] swapped")
 		else
 			to_chat(user, span_warning("You dropped the old [magazine_wording], but the new one doesn't fit. How embarassing."))
-	// [HORIZON-EDIT] A wielded two-handed gun parks an offhand dummy in the other hand, so unwield first or the magazine hits the floor.
+	// [HORIZON-EDIT] GunRework: A wielded two-handed gun parks an offhand dummy in the other hand, so unwield first or the magazine hits the floor.
 	var/datum/component/two_handed/two_handed_component = GetComponent(/datum/component/two_handed)
 	if(two_handed_component?.wielded)
 		two_handed_component.unwield(user)
-	if(hand_index) // [HORIZON-EDIT] drag-eject into a specific hand
+	if(hand_index)
 		user.put_in_hand(old_mag, hand_index)
 	else
 		user.put_in_hands(old_mag)
 	if (display_message)
 		balloon_alert(user, "[magazine_wording] unloaded")
-	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD) // [HORIZON-ADD] ammo counter refresh
+	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
+	// [/HORIZON-EDIT]
 
+// [HORIZON-EDIT] GunRework
 /obj/item/gun/ballistic/can_shoot()
 	. = ..() && chambered?.loaded_projectile
 	if(!.)
 		return .
-	if(cylinder_open) // [HORIZON-ADD] GunRework: can't fire with the cylinder open
+	if(cylinder_open)
 		return FALSE
-	if(bolt_type == BOLT_TYPE_BREAK_ACTION && bolt_locked) // [HORIZON-ADD] GunRework: hammer is down
+	if(bolt_type == BOLT_TYPE_BREAK_ACTION && bolt_locked)
 		return FALSE
 	return TRUE
+// [/HORIZON-EDIT]
 
 /obj/item/gun/ballistic/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	. = ..()
@@ -649,10 +654,10 @@
 		return ITEM_INTERACT_SUCCESS
 
 /obj/item/gun/ballistic/proc/load_gun(obj/item/ammo, mob/living/user)
-	if(bolt_type == BOLT_TYPE_BREAK_ACTION && !cylinder_open) // [HORIZON-ADD] GunRework
+	// [HORIZON-EDIT] GunRework
+	if(bolt_type == BOLT_TYPE_BREAK_ACTION && !cylinder_open)
 		balloon_alert(user, "[cylinder_wording] is closed!")
 		return FALSE
-	// [HORIZON-EDIT] GunRework: movement clears chambered through its signal.
 	// Let the cylinder's Exited handler preserve the empty chamber position.
 	if(chambered && !chambered.loaded_projectile)
 		var/obj/item/ammo_casing/spent_casing = chambered
@@ -736,9 +741,11 @@
 		if (last_shot_succeeded && bolt_type == BOLT_TYPE_LOCKING && semi_auto)
 			bolt_locked = TRUE
 			update_appearance()
+	// [HORIZON-ADD] GunRework
 	if (last_shot_succeeded && bolt_type == BOLT_TYPE_BREAK_ACTION && !cylinder_open) // [HORIZON-EDIT] GunRework: rejected attempts must not lower the hammer
 		bolt_locked = TRUE
 		update_appearance()
+	// [/HORIZON-ADD]
 
 /obj/item/gun/ballistic/fire_gun(atom/target, mob/living/user, flag, params)
 	prefire_empty_checks()
@@ -763,11 +770,7 @@
 	return ..()
 
 /obj/item/gun/ballistic/attack_self(mob/living/user)
-	// [HORIZON-ADD] GunRework: wield toggle for wielded_inhand_state guns.
-	// NOTE: must NOT fall through to parent - base /obj/item/attack_self
-	// sends COMSIG_ITEM_ATTACK_SELF, which the two_handed component also
-	// answers with a wield toggle, so chaining would toggle twice and
-	// cancel out.
+	// [HORIZON-ADD] GunRework
 	if(wielded_inhand_state && user?.is_holding(src) && istype(user, /mob/living/carbon))
 		var/datum/component/two_handed/two_handed_component = GetComponent(/datum/component/two_handed)
 		if(two_handed_component)
@@ -776,7 +779,6 @@
 			else
 				two_handed_component.wield(user)
 			return
-	// [HORIZON-ADD] GunRework: break action cylinder handling (open: dump spent casings or close it, closed: break it open unless a non-semi-auto hammer is cocked).
 	if(bolt_type == BOLT_TYPE_BREAK_ACTION)
 		if(cylinder_open)
 			toggle_cylinder_open(user)
@@ -784,6 +786,7 @@
 		if(semi_auto || !bolt_locked)
 			toggle_cylinder_open(user)
 			return
+	// [/HORIZON-ADD]
 	if(!internal_magazine && magazine)
 		if(!magazine.ammo_count())
 			eject_magazine(user)
@@ -825,7 +828,7 @@
 		balloon_alert(user, "[num_unloaded] [cartridge_wording]\s unloaded")
 	playsound(user, eject_sound, eject_sound_volume, eject_sound_vary)
 	update_appearance()
-	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD) // [HORIZON-ADD] ammo counter refresh
+	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD) // [HORIZON-ADD] GunRework: ammo counter refresh
 
 /obj/item/gun/ballistic/get_extra_tooltip(mob/user)
 	var/count_chambered = !(bolt_type == BOLT_TYPE_NO_BOLT || bolt_type == BOLT_TYPE_OPEN)
@@ -859,7 +862,7 @@
 	if (chambered && countchambered)
 		bullets++
 	if (magazine)
-		bullets += magazine.ammo_count(countempties)
+		bullets += magazine.ammo_count(countempties) // [HORIZON-EDIT] GunRework
 	return bullets
 
 ///gets a list of every bullet in the gun

@@ -129,14 +129,6 @@
 	update_appearance()
 
 // [HORIZON-ADD] GunRework
-/obj/item/ammo_casing/c38/pluspee
-	name = ".38 suspicious +P bullet casing"
-	desc = "A .38 suspicious bullet casing."
-	icon_state = "c38"
-	base_icon_state = "c38"
-	projectile_type = /obj/projectile/bullet/c38/pluspee
-	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c38/pluspee
-
 /obj/item/ammo_casing/a357
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
 	name = ".357 magnum bullet casing"

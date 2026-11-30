@@ -198,13 +198,6 @@
 	wound_bonus = 0
 	wound_falloff_tile = -2
 
-/obj/projectile/bullet/c38/pluspee
-	name = ".38 suspicious bullet"
-	damage = 34
-	wound_bonus = 2
-	embed_falloff_tile = 0
-	ricochet_chance = 20
-
 /obj/projectile/bullet/a500
 	name = ".500 magnum bullet"
 	damage = 60

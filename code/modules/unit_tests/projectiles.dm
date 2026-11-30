@@ -184,9 +184,12 @@
 	var/obj/item/ammo_casing/casing = gun.chambered
 	QDEL_NULL(casing.loaded_projectile)
 	gun.attack_self(user)
-	gun.attack_self(user)
-	TEST_ASSERT_EQUAL(gun.get_ammo(TRUE, TRUE), gun.magazine.max_ammo - 2, "Open cylinder did not eject its spent casing")
+	TEST_ASSERT(gun.cylinder_open, "Self-use did not reopen the cylinder")
+	TEST_ASSERT_EQUAL(gun.get_ammo(TRUE, TRUE), gun.magazine.max_ammo - 1, "Opening the cylinder ejected spent casings on its own")
+	gun.rack(user)
+	TEST_ASSERT_EQUAL(gun.get_ammo(TRUE, TRUE), gun.magazine.max_ammo - 2, "Racking an open cylinder did not eject its spent casing")
 	TEST_ASSERT(gun.cylinder_open, "Ejecting spent casings unexpectedly closed cylinder")
+	TEST_ASSERT_NULL(gun.chambered, "Ejecting spent casings left a round chambered")
 
 /// Cylinder selection and HUD stay synchronized without rotating on close.
 /datum/unit_test/revolver_hud_selection/Run()
@@ -423,7 +426,7 @@
 			TEST_ASSERT("[prefix]_burst" in gun_overlays, "[gun_type] lost its selector overlay")
 		TEST_ASSERT("[prefix]_mag" in icon_states(gun.icon), "[gun_type] has no matching magazine sprite")
 
-/// Muzzle flashes render above mobs, using the gun's multiz plane offset.
+/// Gunshot flashes render on the HUD plane above mobs.
 /datum/unit_test/gunshot_overlay_plane/Run()
 	var/obj/item/gun/gun = allocate(/obj/item/gun/ballistic/automatic/pistol)
 	gun.gunshot_animation_information = list("duration" = 2)
@@ -432,8 +435,33 @@
 	TEST_ASSERT_EQUAL(length(gun.overlays), 1, "Gunshot animation did not add its overlay")
 	var/image/flash = gun.overlays[1]
 	TEST_ASSERT_EQUAL(flash.icon_state, "gunshot", "Gunshot image arguments lost its icon state")
-	TEST_ASSERT_EQUAL(PLANE_TO_TRUE(flash.plane), ABOVE_GAME_PLANE, "Gunshot overlay renders below mobs")
+	TEST_ASSERT_EQUAL(PLANE_TO_TRUE(flash.plane), ABOVE_HUD_PLANE, "Gunshot flash is not a HUD-plane overlay")
 	TEST_ASSERT_EQUAL(flash.layer, ABOVE_MOB_LAYER, "Gunshot overlay uses the item's lower layer")
 	sleep(3)
 	TEST_ASSERT_EQUAL(length(gun.overlays), 0, "Gunshot animation left a permanent overlay")
+
+/datum/unit_test/world_icon_state/Run()
+	var/obj/item/gun/ballistic/revolver/revolver = allocate(/obj/item/gun/ballistic/revolver)
+	var/inventory_icon = revolver.icon
+	var/world_icon = '_horizon/icons/obj/items/guns/revolver.dmi'
+	var/expected_icon_state = revolver.icon_state
+
+	TEST_ASSERT(expected_icon_state in icon_states(inventory_icon), "[revolver] has no [expected_icon_state] state in its normal icon [inventory_icon]")
+	TEST_ASSERT(expected_icon_state in icon_states(world_icon), "World icon [world_icon] has no matching [expected_icon_state] state")
+
+	revolver.AddElement(/datum/element/world_icon, null, inventory_icon, world_icon)
+	TEST_ASSERT_EQUAL(revolver.icon, world_icon, "World icon element did not set the ground icon")
+	TEST_ASSERT_EQUAL(revolver.icon_state, expected_icon_state, "World icon element changed the ordinary icon state")
+
+	// Simulate entering/leaving inventory and exercise the same UPDATE_ICON signal path.
+	revolver.item_flags |= IN_INVENTORY
+	revolver.update_appearance(UPDATE_ICON)
+	TEST_ASSERT_EQUAL(revolver.icon, inventory_icon, "World icon element did not restore the normal inventory icon")
+	TEST_ASSERT_EQUAL(revolver.icon_state, expected_icon_state, "Inventory icon update changed the ordinary icon state")
+
+	revolver.item_flags &= ~IN_INVENTORY
+	revolver.update_appearance(UPDATE_ICON)
+	TEST_ASSERT_EQUAL(revolver.icon, world_icon, "World icon element did not restore the ground icon")
+	TEST_ASSERT_EQUAL(revolver.icon_state, expected_icon_state, "Ground icon update changed the ordinary icon state")
+
 // [/HORIZON-ADD]

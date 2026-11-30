@@ -124,6 +124,15 @@
 /obj/item/gun/energy/add_weapon_description()
 	AddElement(/datum/element/weapon_description, attached_proc = PROC_REF(add_notes_energy))
 
+// [HORIZON-ADD] GunRework
+/obj/item/gun/energy/get_extra_tooltip(mob/user)
+	. = ..()
+	if(cell)
+		. += "<br><tr><td><b>Capacity:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "ammo_charge")][CEILING(cell.percent(), 1)]%</td></tr>"
+	else
+		. += span_warning("It has no power cell installed.")
+// [/HORIZON-ADD]
+
 /**
  *
  * Outputs type-specific weapon stats for energy-based firearms based on its firing modes
@@ -201,6 +210,7 @@
 		select_fire(user)
 	else
 		return ..()
+// [/HORIZON-EDIT]
 
 // [HORIZON-ADD] GunRework: removable cells
 /// Swaps a cell in by hand, an inserted cell is ejected first.
@@ -238,7 +248,6 @@
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
 	return TRUE
 
-//ATTACK HAND IGNORING PARENT RETURN VALUE
 /obj/item/gun/energy/attack_hand(mob/user, list/modifiers)
 	if(accepted_cell_type && cell && loc == user && user.is_holding(src))
 		eject_cell(user)
@@ -273,7 +282,7 @@
 /obj/item/gun/energy/handle_chamber(mob/living/user, empty_chamber = TRUE, from_firing = TRUE, chamber_next_round = TRUE) // [HORIZON-EDIT] PHYSICS
 	if(chambered && !chambered.loaded_projectile) //if loaded_projectile is null, i.e the shot has been fired...
 		var/obj/item/ammo_casing/energy/shot = chambered
-		cell?.use(shot.e_cost)//... drain the cell cell // [HORIZON-EDIT] GunRework: the cell may be ejected
+		cell.use(shot.e_cost)//... drain the cell cell
 	chambered = null //either way, released the prepared shot
 	recharge_newshot() //try to charge a new shot
 
@@ -368,7 +377,7 @@
 			user.visible_message(span_suicide("[user] melts [user.p_their()] face off with [src]!"))
 			playsound(loc, fire_sound, 50, TRUE, -1)
 			var/obj/item/ammo_casing/energy/shot = ammo_type[select]
-			cell.use(shot.e_cost) // [HORIZON-EDIT] GunRework: the cell can be ejected during the sleep
+			cell.use(shot.e_cost)
 			update_appearance()
 			return FIRELOSS
 		else
@@ -424,12 +433,3 @@
 	cell.charge = cell.maxcharge
 	recharge_newshot(no_cyborg_drain = TRUE)
 	update_appearance()
-
-// [HORIZON-ADD] GunRework
-/obj/item/gun/energy/get_extra_tooltip(mob/user)
-	. = ..()
-	if(cell)
-		. += "<br><tr><td><b>Capacity:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "ammo_charge")][CEILING(cell.percent(), 1)]%</td></tr>"
-	else
-		. += span_warning("It has no power cell installed.")
-// [/HORIZON-ADD]

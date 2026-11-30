@@ -77,7 +77,7 @@
 /obj/item/gun/ballistic/automatic/hd_gun/railgun/reset_fire_cd()
 	. = ..()
 	if(can_shoot())
-		playsound(src, '_horizon/sound/weapons/guns/energy/esgcharge.ogg', 40, FALSE)
+		playsound(src, '_horizon/sound/weapons/guns/rifle/railgun_charge.ogg', 40, FALSE)
 
 /obj/item/gun/ballistic/automatic/hd_gun/railgun/get_extra_tooltip(mob/user)
 	. = ..()

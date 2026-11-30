@@ -11,4 +11,3 @@
 	firing_effect_type = /obj/effect/temp_visual/dir_setting/firing_effect/red
 	newtonian_force = 0.5
 	muzzle_flash_color = LIGHT_COLOR_CYAN
-

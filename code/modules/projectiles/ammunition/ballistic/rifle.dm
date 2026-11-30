@@ -270,6 +270,10 @@
 	projectile_type = /obj/projectile/bullet/a49234g11
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a49234g11
 
+/obj/item/ammo_casing/a49234g11/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/caseless)
+
 /obj/item/ammo_casing/a556steyr
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
 	name = "5.56x45mm SCF"

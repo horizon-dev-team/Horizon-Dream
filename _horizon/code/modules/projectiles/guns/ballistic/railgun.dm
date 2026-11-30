@@ -1,18 +1,8 @@
 /obj/item/gun/ballistic/automatic/hd_gun/railgun
 	name = "\improper \"Lance\" railgun"
 	desc = "A heavy rail accelerator that throws ferromagnetic rods at ruinous speed. Every shot drains its power cell, so it holds three rods' worth of charge at most. Alt-click to take the cell out."
-	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
-	lefthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
-	righthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_righthand.dmi'
-	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
-	icon_state = "railgun"
-	base_icon_state = "railgun"
-	//inhand_icon_state = "railgun"
-	//worn_icon_state = "railgun"
-	fire_sound = '_horizon/sound/weapons/guns/energy/railgun.ogg'
-	vary_fire_sound = FALSE
-	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
+
+	// Stats
 	accepted_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance
 	spawn_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance/loaded
 	bolt_type = BOLT_TYPE_STANDARD
@@ -34,11 +24,31 @@
 	carry_weight = 5 KILOGRAMS
 	attachment_slots = null
 	safety_flags = NONE
+
+	// Icons
+	icon_state = "railgun"
+	base_icon_state = "railgun"
+	//inhand_icon_state = "railgun"
+	//worn_icon_state = "railgun"
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
+	lefthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_lefthand.dmi'
+	righthand_file = '_horizon/icons/obj/items/guns/inhands/rifle_righthand.dmi'
+	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
+
+	// Sound
+	fire_sound = '_horizon/sound/weapons/guns/energy/railgun.ogg'
+	vary_fire_sound = FALSE
+	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
+
+	// Animations
 	recoil_animation_information = list(
 		"recoil_angle_upper" = -15, \
 		"recoil_angle_lower" = -25
 		)
 	client_recoil_animation_information = list("strength" = 5.5, "duration" = 15)
+
+	// Variables
 	var/cell_type = /obj/item/stock_parts/power_store/cell/weapon
 	var/accepted_cell_type = /obj/item/stock_parts/power_store/cell/weapon
 	var/obj/item/stock_parts/power_store/cell/cell

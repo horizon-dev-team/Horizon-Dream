@@ -39,6 +39,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	selfcharge = TRUE
 	custom_price = 100000
+	attachment_slots = list(ATTACHMENT_SLOT_MUZZLE = 1, ATTACHMENT_SLOT_RAIL = 1)
 	gunshot_animation_information = list(
 		"pixel_x" = 16, \
 		"pixel_y" = 0,
@@ -60,6 +61,8 @@
 
 /obj/item/gun/energy/hd_gun/esg/worn_overlays(mutable_appearance/standing, isinhands, icon_file)
 	. = ..()
+	if(!isinhands)
+		return
 	var/emissive_state = HAS_TRAIT(src, TRAIT_WIELDED) ? "ESG_wielded" : "ESG"
 	if(!display_empty)
 		. += emissive_appearance(icon_file, "[emissive_state]-emissive", src, alpha = src.alpha)

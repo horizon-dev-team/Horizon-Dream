@@ -3,6 +3,8 @@
 /obj/item/ammo_casing/c357
 	name = ".357 bullet casing"
 	desc = "A .357 bullet casing."
+	world_icon_state = "sb-casing"
+	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c357
 	caliber = CALIBER_357_38
 	misfire_increment = 50
 	projectile_type = /obj/projectile/bullet/c357
@@ -92,7 +94,9 @@
 /obj/item/ammo_casing/c38/flare
 	name = ".38 flare casing"
 	desc = "A .38 flare casing."
+	icon = 'icons/obj/weapons/guns/ammo.dmi'
 	icon_state = "sL-casing"
+	world_icon_state = "sl-casing"
 	projectile_type = /obj/projectile/beam/laser/flare
 	lead_or_laser = "laser"
 
@@ -135,6 +139,7 @@
 	desc = "A .357 magnum bullet casing."
 	icon_state = "c357"
 	base_icon_state = "c357"
+	world_icon_state = "sb-casing"
 	caliber = CALIBER_357
 	projectile_type = /obj/projectile/bullet/a357
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a357
@@ -143,8 +148,9 @@
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
 	name = ".500 magnum bullet casing"
 	desc = "A .500 magnum bullet casing."
-	icon_state = "c357"
-	base_icon_state = "c357"
+	icon_state = "c44"
+	base_icon_state = "c44"
+	world_icon_state = "sb-casing"
 	caliber = CALIBER_500
 	projectile_type = /obj/projectile/bullet/a500
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a500

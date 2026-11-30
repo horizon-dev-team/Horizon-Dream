@@ -93,7 +93,7 @@
 	icon_state = ""
 	for(var/casing in stored_ammo)
 		var/obj/item/ammo_casing/casing_ref = casing
-		var/state = "[world_icon_state][(ispath(casing) || casing_ref.loaded_projectile) ? "-live" : ""]"
+		var/state = "[world_icon_state][(ispath(casing) || casing_ref.loaded_projectile) ? "" : "-empty"]"
 		var/image/bullet = image(world_icon, src, state)
 		bullet.appearance_flags ^= PIXEL_SCALE
 		bullet.pixel_x = rand(-12, 12)
@@ -151,6 +151,9 @@
 	world_icon_state = "sb-casing"
 	caliber = CALIBER_357_38
 	ammo_type = /obj/item/ammo_casing/c357
+
+/obj/item/ammo_box/magazine/ammo_stack/c357/loaded
+	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/a357
 	name = ".357 magnum rounds"
@@ -222,10 +225,13 @@
 	name = "5.56 rounds"
 	icon_state = "c545-1"
 	base_icon_state = "c545"
-	world_icon_state = "545-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_A223
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/a223
+
+/obj/item/ammo_box/magazine/ammo_stack/a223/loaded
+	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/aniquilador
 	name = "50 LE rounds"
@@ -242,7 +248,7 @@
 	name = "7.62 rounds"
 	icon_state = "c762-1"
 	base_icon_state = "c762"
-	world_icon_state = "762-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_A762
 	max_ammo = 5
 	ammo_type = /obj/item/ammo_casing/a762
@@ -254,7 +260,7 @@
 	name = "5.56 rounds"
 	icon_state = "c545-1"
 	base_icon_state = "c545"
-	world_icon_state = "545-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_A556
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/a556
@@ -266,7 +272,7 @@
 	name = "5.45 rounds"
 	icon_state = "c545-1"
 	base_icon_state = "c545"
-	world_icon_state = "545-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_545
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/a545
@@ -301,7 +307,7 @@
 	name = "7.62x54R rounds"
 	icon_state = "c762-1"
 	base_icon_state = "c762"
-	world_icon_state = "762-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_54R
 	max_ammo = 5
 	ammo_type = /obj/item/ammo_casing/a762svd
@@ -314,7 +320,7 @@
 	name = "7.62x51 rounds"
 	icon_state = "c762-1"
 	base_icon_state = "c762"
-	world_icon_state = "762-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_51
 	max_ammo = 5
 	ammo_type = /obj/item/ammo_casing/a762x51
@@ -327,7 +333,7 @@
 	name = "276 Federson rounds"
 	icon_state = "c762-1"
 	base_icon_state = "c762"
-	world_icon_state = "762-casing"
+	world_icon_state = "sl-casing"
 	caliber = CALIBER_276
 	max_ammo = 5
 	ammo_type = /obj/item/ammo_casing/a276
@@ -337,9 +343,9 @@
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun
 	name = "12g buckshot"
-	icon_state = "12g-slug-1"
-	base_icon_state = "12g-slug"
-	world_icon_state = "12g-slug"
+	icon_state = "12g-buckshot-1"
+	base_icon_state = "12g-buckshot"
+	world_icon_state = "12g-buckshot"
 	max_ammo = 5
 	caliber = CALIBER_SHOTGUN
 	ammo_type = /obj/item/ammo_casing/shotgun/buckshot
@@ -348,7 +354,7 @@
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec
-	name = "12g military special"
+	name = "12g military special slugs"
 	icon_state = "12g-spec-1"
 	base_icon_state = "12g-spec"
 	world_icon_state = "12g-spec"
@@ -373,6 +379,9 @@
 	world_icon_state = "12g-stun"
 	ammo_type = /obj/item/ammo_casing/shotgun/flechette/donk
 
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/donk/loaded
+	start_empty = FALSE
+
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/ion
 	name = "12g ion shells"
 	desc = "A stack of 12 gauge ion shells."
@@ -381,12 +390,18 @@
 	world_icon_state = "12g-ion"
 	ammo_type = /obj/item/ammo_casing/shotgun/ion
 
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/ion/loaded
+	start_empty = FALSE
+
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/pulverizer
-	name = "12g buckshot"
-	icon_state = "12g-stun-1"
-	base_icon_state = "12g-stun"
-	world_icon_state = "12g-stun"
+	name = "12g pulverizer slugs"
+	icon_state = "12g-slug-break-1"
+	base_icon_state = "12g-slug-break"
+	world_icon_state = "12g-slug-break"
 	ammo_type = /obj/item/ammo_casing/shotgun/pulverizer
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/pulverizer/loaded
+	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/incendiary
 	name = "12g buckshot"
@@ -395,6 +410,9 @@
 	world_icon_state = "12g-hell"
 	ammo_type = /obj/item/ammo_casing/shotgun/incendiary
 
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/incendiary/loaded
+	start_empty = FALSE
+
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/dragonsbreath
 	name = "12g dragonsbreath shells"
 	icon_state = "12g-dragon-1"
@@ -402,16 +420,16 @@
 	world_icon_state = "12g-dragon"
 	ammo_type = /obj/item/ammo_casing/shotgun/dragonsbreath
 
-/obj/item/ammo_box/magazine/ammo_stack/shotgun/flechette/loaded
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/dragonsbreath/loaded
 	start_empty = FALSE
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
-	name = "4g buckshot"
+	name = "4g slugs"
 	icon_state = "4g-1"
 	base_icon_state = "4g"
 	world_icon_state = "4g"
 	caliber = CALIBER_KS23
-	ammo_type = /obj/item/ammo_casing/shotgun/bolas/buckshot
+	ammo_type = /obj/item/ammo_casing/shotgun/bolas
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas/loaded
 	start_empty = FALSE
@@ -424,3 +442,166 @@
 	caliber = CALIBER_FERRO_LANCE
 	max_ammo = 10
 	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/slug
+	name = "12g slugs"
+	icon_state = "12g-slug-1"
+	base_icon_state = "12g-slug"
+	world_icon_state = "12g-slug"
+	max_ammo = 5
+	caliber = CALIBER_SHOTGUN
+	ammo_type = /obj/item/ammo_casing/shotgun
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/slug/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/executioner
+	name = "12g executioner slugs"
+	icon_state = "12g-slug-flash-1"
+	base_icon_state = "12g-slug-flash"
+	world_icon_state = "12g-slug-flash"
+	ammo_type = /obj/item/ammo_casing/shotgun/executioner
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/executioner/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/beanbag
+	name = "12g beanbag slugs"
+	icon_state = "12g-beanbag-1"
+	base_icon_state = "12g-beanbag"
+	world_icon_state = "12g-beanbag"
+	ammo_type = /obj/item/ammo_casing/shotgun/beanbag
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/beanbag/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/stunslug
+	name = "12g taser slugs"
+	icon_state = "12g-stun-1"
+	base_icon_state = "12g-stun"
+	world_icon_state = "12g-stun"
+	ammo_type = /obj/item/ammo_casing/shotgun/stunslug
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/stunslug/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/meteorslug
+	name = "12g meteorslug shells"
+	icon_state = "12g-meteor-1"
+	base_icon_state = "12g-meteor"
+	world_icon_state = "12g-meteor"
+	ammo_type = /obj/item/ammo_casing/shotgun/meteorslug
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/meteorslug/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/pulseslug
+	name = "12g pulse slugs"
+	icon_state = "12g-pulse-1"
+	base_icon_state = "12g-pulse"
+	world_icon_state = "12g-pulse"
+	ammo_type = /obj/item/ammo_casing/shotgun/pulseslug
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/pulseslug/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/frag12
+	name = "12g FRAG-12 shells"
+	icon_state = "frag12-1"
+	base_icon_state = "frag12"
+	world_icon_state = "frag12"
+	ammo_type = /obj/item/ammo_casing/shotgun/frag12
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/frag12/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/rubbershot
+	name = "12g rubber shot"
+	icon_state = "12g-rubber-1"
+	base_icon_state = "12g-rubber"
+	world_icon_state = "12g-rubber"
+	ammo_type = /obj/item/ammo_casing/shotgun/rubbershot
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/rubbershot/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/incapacitate
+	name = "12g incapacitating shot"
+	icon_state = "12g-stun-1"
+	base_icon_state = "12g-stun"
+	world_icon_state = "12g-stun"
+	ammo_type = /obj/item/ammo_casing/shotgun/incapacitate
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/incapacitate/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/scatterlaser
+	name = "12g scatter laser shells"
+	icon_state = "12g-scatter-1"
+	base_icon_state = "12g-scatter"
+	world_icon_state = "12g-scatter"
+	ammo_type = /obj/item/ammo_casing/shotgun/scatterlaser
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/scatterlaser/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/dart
+	name = "12g chemical darts"
+	icon_state = "12g-chem-1"
+	base_icon_state = "12g-chem"
+	world_icon_state = "12g-chem"
+	ammo_type = /obj/item/ammo_casing/shotgun/dart
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/dart/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/techshell
+	name = "12g technological shells"
+	icon_state = "12g-craft-1"
+	base_icon_state = "12g-craft"
+	world_icon_state = "techshell"
+	ammo_type = /obj/item/ammo_casing/shotgun/techshell
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/techshell/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/breacher
+	name = "12g breaching slugs"
+	icon_state = "12g-breacher-1"
+	base_icon_state = "12g-breacher"
+	world_icon_state = "12g-breacher"
+	ammo_type = /obj/item/ammo_casing/shotgun/breacher
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/breacher/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec/buckshot
+	name = "12g military buckshot"
+	icon_state = "12g-slug-spec-1"
+	base_icon_state = "12g-slug-spec"
+	world_icon_state = "12g-spec-slug"
+	ammo_type = /obj/item/ammo_casing/shotgun/buckshot/milspec
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec/buckshot/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec/incendiary
+	name = "12g military incendiary slugs"
+	icon_state = "12g-spec-hell-1"
+	base_icon_state = "12g-spec-hell"
+	world_icon_state = "12g-spec-hell"
+	ammo_type = /obj/item/ammo_casing/shotgun/incendiary/milspec
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/milspec/incendiary/loaded
+	start_empty = FALSE
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas/buckshot
+	name = "4g buckshot"
+	icon_state = "4g-buckshot-1"
+	base_icon_state = "4g-buckshot"
+	world_icon_state = "4g-buckshot"
+	caliber = CALIBER_KS23
+	ammo_type = /obj/item/ammo_casing/shotgun/bolas/buckshot
+
+/obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas/buckshot/loaded
+	start_empty = FALSE

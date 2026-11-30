@@ -34,8 +34,7 @@
 	var/obj/item/knife/combat/knife = EASY_ALLOCATE()
 	// [HORIZON-EDIT] GunRework: explicitly add a lug to this test pistol.
 	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
-	mount.slot_capacity[ATTACHMENT_SLOT_BAYONET] = 1
-	mount.valid_types = typecacheof(list(/obj/item/knife/combat))
+	mount.slots[ATTACHMENT_SLOT_BAYONET] = 1
 	TEST_ASSERT(mount.try_attach(knife), "Test bayonet could not be attached")
 	// [/HORIZON-EDIT]
 

@@ -7,7 +7,7 @@
 #define ATTACHMENT_SLOT_BAYONET "bayonet"
 
 /// Default slot capacity of a gun: one attachment per slot.
-#define ATTACHMENT_DEFAULT_SLOT_AVAILABLE list( \
+#define ATTACHMENT_DEFAULT_SLOTS list( \
 	ATTACHMENT_SLOT_MUZZLE = 1, \
 	ATTACHMENT_SLOT_SCOPE = 1, \
 	ATTACHMENT_SLOT_GRIP = 1, \

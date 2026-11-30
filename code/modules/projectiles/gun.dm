@@ -123,9 +123,6 @@
 		pin.gun_insert(new_gun = src, starting = TRUE)
 
 	// [HORIZON-ADD] GunRework
-	slot_offsets = slot_offsets
-	slot_available = slot_available
-	valid_attachments = valid_attachments
 	add_attachment_slots()
 	// [/HORIZON-ADD]
 	add_seclight_point()
@@ -143,7 +140,8 @@
 			unwieldsound = '_horizon/sound/weapons/guns/stock_close.wav')
 	if(safety_flags & GUN_SAFETY_HAS_SAFETY)
 		add_item_action(/datum/action/item_action/toggle_safety)
-	AddComponent(/datum/component/attachment_mount, slot_available, valid_attachments, slot_offsets, default_attachments)
+	if(length(attachment_slots))
+		AddComponent(/datum/component/attachment_mount, attachment_slots, attachment_offsets, default_attachments, valid_attachments)
 	// [/HORIZON-ADD]
 
 /obj/item/gun/Destroy()
@@ -180,16 +178,21 @@
 /obj/item/gun/proc/add_attachment_slots()
 	return
 
-/// Changes only this slot. Omit capacity to preserve its existing availability.
+/// Sets the overlay anchor of a slot, adding the slot when the gun doesn't have it yet.
+/// Omit capacity to keep the slot's current one (1 for a new slot); 0 disables the slot.
 /// Configuration is startup-only: the mount takes its own snapshot afterwards.
 /obj/item/gun/proc/set_attachment_slot(slot, offset_x, offset_y, capacity = null)
-	slot_offsets[slot] = list("x" = offset_x, "y" = offset_y)
-	if(!isnull(capacity))
-		slot_available[slot] = capacity
+	if(isnull(capacity))
+		capacity = LAZYACCESS(attachment_slots, slot)
+		if(isnull(capacity))
+			capacity = 1
+	LAZYSET(attachment_slots, slot, capacity)
+	LAZYSET(attachment_offsets, slot, list("x" = offset_x, "y" = offset_y))
 
 /obj/item/gun/proc/set_bayonet_slot(offset_x, offset_y, overlay_state = "bayonet")
 	set_attachment_slot(ATTACHMENT_SLOT_BAYONET, offset_x, offset_y, capacity = 1)
-	valid_attachments |= /obj/item/knife/combat
+	if(valid_attachments)
+		valid_attachments |= /obj/item/knife/combat
 	bayonet_overlay = overlay_state
 // [/HORIZON-EDIT]
 
@@ -906,13 +909,13 @@
 	var/fiddle = '_horizon/sound/effects/fiddle.wav'
 
 	// ~Attachment system
-	var/list/slot_available = ATTACHMENT_DEFAULT_SLOT_AVAILABLE
+	/// slot -> how many attachments fit in it. Null means the gun takes no attachments and gets no attachment mount.
+	var/list/attachment_slots = ATTACHMENT_DEFAULT_SLOTS
+	/// slot -> list("x" = n, "y" = n): where the overlay of an attachment in that slot goes.
+	var/list/attachment_offsets = list(ATTACHMENT_SLOT_RAIL = list("x" = 17, "y" = 17))
 	var/list/default_attachments = null
-	/// Whitelist of attachment types this gun accepts. Defaults to all attachments.
-	var/list/valid_attachments = list(/obj/item/attachment, /obj/item/flashlight/seclite)
-
-	/// slot -> list("x" = n, "y" = n).
-	var/list/slot_offsets = list(ATTACHMENT_SLOT_RAIL = list("x" = 17, "y" = 17))
+	/// Whitelist of item types (and subtypes) this gun accepts, on top of having a slot for them. Null accepts any.
+	var/list/valid_attachments = null
 	var/bayonet_overlay = "bayonet"
 
 	// ~Firing animations

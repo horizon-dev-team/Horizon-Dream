@@ -15,14 +15,12 @@
 /datum/component/attachment_mount
 	dupe_mode = COMPONENT_DUPE_UNIQUE
 
-	/// Typecache of the item types this mount accepts.
-	var/list/valid_types
-	/// The accepted item types exactly as the gun listed them, used for examine text.
-	var/list/valid_type_list
 	/// Assoc list of slot -> how many attachments fit in that slot.
-	var/list/slot_capacity
+	var/list/slots
 	/// Assoc list of slot -> list("x" = n, "y" = n) pixel offsets for that slot's overlay.
 	var/list/slot_offsets
+	/// Item types this mount accepts, null for any.
+	var/list/valid_types
 	/// Attachment components currently installed on the gun.
 	var/list/datum/component/gun_attachment/installed
 	/// ATTACH_HOOK_* flags whose engine signals are currently registered on the gun.
@@ -41,14 +39,13 @@
 		ATTACH_HOOK_CTRL_CLICK,
 	)
 
-/datum/component/attachment_mount/Initialize(list/slot_capacity = null, list/valid_types = null, list/slot_offsets = null, list/default_attachments = null)
-	if(!isgun(parent))
+/datum/component/attachment_mount/Initialize(list/slots, list/slot_offsets = null, list/default_attachments = null, list/valid_types = null)
+	if(!isgun(parent) || !length(slots))
 		return COMPONENT_INCOMPATIBLE
 
-	src.slot_capacity = slot_capacity
-	src.valid_type_list = valid_types
-	src.valid_types = typecacheof(valid_types)
-	src.slot_offsets = slot_offsets
+	src.slots = slots.Copy()
+	src.slot_offsets = slot_offsets?.Copy()
+	src.valid_types = valid_types?.Copy()
 
 	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(handle_examine))
 	RegisterSignal(parent, COMSIG_ATOM_EXAMINE_MORE, PROC_REF(handle_examine_more))
@@ -69,7 +66,6 @@
 		attachment.mount = null
 		if(!QDELETED(attachment.parent))
 			qdel(attachment.parent)
-	slot_offsets = null
 	return ..()
 
 // MARK: QUERIES
@@ -98,8 +94,10 @@
 
 /// How many more attachments the given slot can take.
 /datum/component/attachment_mount/proc/get_slot_room(slot)
-	var/capacity = LAZYACCESS(slot_capacity, slot)
-	return capacity - length(get_attachments_in_slot(slot))
+	return get_slot_capacity(slot) - length(get_attachments_in_slot(slot))
+
+/datum/component/attachment_mount/proc/get_slot_capacity(slot)
+	return slots[slot]
 
 /// The installed attachment that excludes the given slot, if any.
 /datum/component/attachment_mount/proc/get_slot_blocked_by(slot)
@@ -127,10 +125,10 @@
 /datum/component/attachment_mount/proc/get_attach_error(datum/component/gun_attachment/attachment, mob/user)
 	var/obj/item/gun/gun = parent
 	var/obj/item/attachment_item = attachment.parent
-	if(!is_type_in_typecache(attachment_item, valid_types))
+	if(valid_types && !is_type_in_list(attachment_item, valid_types))
 		return "[attachment_item] is not a valid attachment for [gun]!"
 	var/slot = attachment.slot
-	if(LAZYACCESS(slot_capacity, slot) <= 0)
+	if(get_slot_capacity(slot) <= 0)
 		return "[gun] has no [slot] slot for [attachment_item]!"
 	if(get_slot_room(slot) <= 0)
 		var/list/occupants = get_attachments_in_slot(slot)
@@ -428,7 +426,9 @@
 	SIGNAL_HANDLER
 
 	examine_list += span_notice("<b>Attachment slots:</b>")
-	for(var/slot in slot_capacity)
+	for(var/slot in slots)
+		if(get_slot_capacity(slot) <= 0)
+			continue
 		var/datum/component/gun_attachment/blocker = get_slot_blocked_by(slot)
 		if(blocker)
 			examine_list += span_notice("\t[slot]: blocked by [blocker.parent]")
@@ -443,14 +443,6 @@
 			examine_list += span_notice("\t[slot]: [english_list(names)] ([free_room] slot\s free)")
 		else
 			examine_list += span_notice("\t[slot]: [english_list(names)] (full)")
-
-	if(length(valid_type_list))
-		if(valid_type_list.Find(/obj/item/attachment))
-			examine_list += span_notice("It accepts any attachment.")
-		else
-			examine_list += span_notice("It can accept:")
-			for(var/obj/attach_type as anything in valid_type_list)
-				examine_list += span_notice("\t- [initial(attach_type.name)]")
 
 /datum/component/attachment_mount/proc/handle_overlays(atom/source, list/new_overlays)
 	SIGNAL_HANDLER

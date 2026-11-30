@@ -43,7 +43,7 @@
 	var/overlay_layer = FLOAT_LAYER
 	/// Plane of the overlay drawn on the gun.
 	var/overlay_plane = FLOAT_PLANE
-	/// Pixel offset of the overlay sprite, matched against the gun's slot_offsets.
+	/// Pixel offset of the overlay sprite, matched against the slot anchor in the gun's attachment_slots.
 	var/overlay_shift_x = 16
 	var/overlay_shift_y = 16
 

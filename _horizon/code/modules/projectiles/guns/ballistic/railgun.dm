@@ -32,7 +32,7 @@
 	spread_unwielded = 12
 	fire_delay = 3 SECONDS
 	carry_weight = 5 KILOGRAMS
-	slot_available = null
+	attachment_slots = null
 	safety_flags = NONE
 	recoil_animation_information = list(
 		"recoil_angle_upper" = -15, \

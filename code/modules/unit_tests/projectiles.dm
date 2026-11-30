@@ -77,58 +77,67 @@
 /datum/unit_test/gun_attachment_offsets/Run()
 	var/obj/item/gun/gun = allocate(/obj/item/gun/ballistic/automatic/pistol)
 	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
-	TEST_ASSERT(mount.slot_offsets != gun.slot_offsets, "Mount shares the gun's slot offset list")
-	TEST_ASSERT_EQUAL(mount.slot_offsets[ATTACHMENT_SLOT_RAIL], gun.slot_offsets[ATTACHMENT_SLOT_RAIL], "Muzzle anchor replaced the rail anchor")
-	var/list/muzzle_offset = mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE]
-	TEST_ASSERT_EQUAL(muzzle_offset["x"], 25, "Pistol muzzle X anchor is incorrect")
-	TEST_ASSERT_EQUAL(muzzle_offset["y"], 19, "Pistol muzzle Y anchor is incorrect")
+	TEST_ASSERT(mount.slot_offsets != gun.attachment_offsets, "Mount shares the gun's slot offset list")
+	TEST_ASSERT_EQUAL(mount.slot_offsets[ATTACHMENT_SLOT_RAIL], gun.attachment_offsets[ATTACHMENT_SLOT_RAIL], "Muzzle anchor replaced the rail anchor")
+	var/list/muzzle = mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE]
+	TEST_ASSERT_EQUAL(muzzle["x"], 25, "Pistol muzzle X anchor is incorrect")
+	TEST_ASSERT_EQUAL(muzzle["y"], 19, "Pistol muzzle Y anchor is incorrect")
 	var/obj/item/gun/other_gun = allocate(/obj/item/gun/ballistic/automatic/pistol)
 	mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE] = list("x" = 0, "y" = 0)
 	var/datum/component/attachment_mount/other_mount = other_gun.GetComponent(/datum/component/attachment_mount)
 	TEST_ASSERT_EQUAL(other_mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE]["x"], 25, "Changing one mount changed another gun")
 
-/// Incremental configuration retains inherited slots, disabled capacities and whitelists.
+/// Incremental configuration retains inherited slots and disabled capacities.
 /datum/unit_test/gun_attachment_slot_configuration/Run()
 	var/obj/item/gun/gun = allocate(/obj/item/gun/ballistic/automatic/c20r)
 	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
 	TEST_ASSERT_EQUAL(mount.slot_offsets[ATTACHMENT_SLOT_RAIL]["x"], 17, "Muzzle configuration replaced the inherited rail")
 	TEST_ASSERT_EQUAL(mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE]["x"], 25, "C20r lost its muzzle anchor")
 	TEST_ASSERT_EQUAL(mount.slot_offsets[ATTACHMENT_SLOT_BAYONET]["x"], 26, "Muzzle configuration replaced the bayonet anchor")
-	TEST_ASSERT_EQUAL(mount.slot_capacity[ATTACHMENT_SLOT_BAYONET], 1, "Bayonet slot lost its capacity")
-	TEST_ASSERT(/obj/item/knife/combat in mount.valid_type_list, "Bayonet configuration lost knife compatibility")
-	gun.slot_available[ATTACHMENT_SLOT_SCOPE] = 0
+	TEST_ASSERT_EQUAL(mount.get_slot_capacity(ATTACHMENT_SLOT_BAYONET), 1, "Bayonet slot lost its capacity")
+	gun.set_attachment_slot(ATTACHMENT_SLOT_SCOPE, 5, 5, capacity = 0)
 	gun.set_attachment_slot(ATTACHMENT_SLOT_SCOPE, 0, 0)
-	TEST_ASSERT_EQUAL(gun.slot_available[ATTACHMENT_SLOT_SCOPE], 0, "Setting an anchor enabled a disabled slot")
-	TEST_ASSERT_EQUAL(gun.slot_offsets[ATTACHMENT_SLOT_SCOPE]["x"], 0, "Zero coordinate was discarded")
+	TEST_ASSERT_EQUAL(gun.attachment_slots[ATTACHMENT_SLOT_SCOPE], 0, "Setting an anchor enabled a disabled slot")
+	TEST_ASSERT_EQUAL(gun.attachment_offsets[ATTACHMENT_SLOT_SCOPE]["x"], 0, "Zero coordinate was discarded")
 	gun.set_attachment_slot(ATTACHMENT_SLOT_GRIP, 3, 4, capacity = 2)
-	TEST_ASSERT_EQUAL(gun.slot_available[ATTACHMENT_SLOT_GRIP], 2, "Explicit slot capacity was not applied")
+	TEST_ASSERT_EQUAL(gun.attachment_slots[ATTACHMENT_SLOT_GRIP], 2, "Explicit slot capacity was not applied")
 	TEST_ASSERT_NULL(mount.slot_offsets[ATTACHMENT_SLOT_SCOPE], "Startup configuration mutated an existing mount snapshot")
 	var/obj/item/gun/child = allocate(/obj/item/gun/ballistic/automatic/pistol/clandestine)
 	var/datum/component/attachment_mount/child_mount = child.GetComponent(/datum/component/attachment_mount)
 	TEST_ASSERT_EQUAL(child_mount.slot_offsets[ATTACHMENT_SLOT_MUZZLE]["x"], 26, "Child did not override its parent's muzzle anchor")
 	TEST_ASSERT_EQUAL(child_mount.slot_offsets[ATTACHMENT_SLOT_RAIL]["x"], 17, "Child lost an unrelated inherited slot")
 
-/// Test-only gun starts without any attachment configuration.
-/obj/item/gun/attachment_null_test
+/// Test-only gun that opts out of attachments entirely.
+/obj/item/gun/attachment_free_test
 	pinless = TRUE
 	pin = null
-	slot_offsets = null
-	slot_available = null
-	valid_attachments = null
+	attachment_slots = null
 
-/// Absent gun configuration produces empty lists rather than accepting arbitrary types.
-/datum/unit_test/gun_attachment_null_configuration/Run()
-	var/obj/item/gun/gun = allocate(/obj/item/gun/attachment_null_test)
-	TEST_ASSERT(islist(gun.slot_offsets) && !length(gun.slot_offsets), "Missing gun offsets did not create an empty list")
-	TEST_ASSERT(islist(gun.slot_available) && !length(gun.slot_available), "Missing gun capacities did not create an empty list")
-	TEST_ASSERT(islist(gun.valid_attachments) && !length(gun.valid_attachments), "Missing gun whitelist did not create an empty list")
+/// Types outside the whitelist are refused even though the gun has a slot for them.
+/datum/unit_test/gun_attachment_whitelist/Run()
+	var/obj/item/gun/gun = allocate(/obj/item/gun/attachment_whitelist_test)
 	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
-	TEST_ASSERT(islist(mount.slot_capacity) && !length(mount.slot_capacity), "Missing capacities did not create an empty list")
-	TEST_ASSERT(islist(mount.slot_offsets) && !length(mount.slot_offsets), "Missing offsets did not create an empty list")
-	TEST_ASSERT(islist(mount.valid_type_list) && !length(mount.valid_type_list), "Missing whitelist did not create an empty list")
-	TEST_ASSERT(islist(mount.valid_types) && !length(mount.valid_types), "Missing whitelist did not create an empty typecache")
 	var/obj/item/attachment/silencer/silencer = allocate(/obj/item/attachment/silencer)
-	TEST_ASSERT(!mount.try_attach(silencer), "An unconfigured mount accepted an attachment")
+	var/obj/item/flashlight/seclite/light = allocate(/obj/item/flashlight/seclite)
+	TEST_ASSERT(!mount.try_attach(silencer), "An attachment outside the whitelist was accepted")
+	TEST_ASSERT(mount.try_attach(light), "A whitelisted attachment was refused")
+
+/obj/item/gun/attachment_whitelist_test
+	pinless = TRUE
+	pin = null
+	valid_attachments = list(/obj/item/flashlight/seclite)
+
+/// A gun without attachment slots gets no mount and refuses attachment interaction.
+/datum/unit_test/gun_attachment_free/Run()
+	var/obj/item/gun/gun = allocate(/obj/item/gun/attachment_free_test)
+	TEST_ASSERT_NULL(gun.GetComponent(/datum/component/attachment_mount), "A gun without slots got an attachment mount")
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/attachment/silencer/silencer = allocate(/obj/item/attachment/silencer)
+	user.put_in_hands(silencer, forced = TRUE)
+	TEST_ASSERT_NOTEQUAL(gun.item_interaction(user, silencer, list()), ITEM_INTERACT_SUCCESS, "A gun without slots accepted an attachment")
+	TEST_ASSERT_EQUAL(silencer.loc, user, "The refused attachment left the user's hands")
+	gun.set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 1, 2)
+	TEST_ASSERT_EQUAL(gun.attachment_slots[ATTACHMENT_SLOT_MUZZLE], 1, "Configuring a slot on a slotless gun did not create it")
 
 /// A full cylinder must report exactly its capacity, not capacity + the chambered round.
 /datum/unit_test/revolver_ammo_count/Run()

@@ -63,25 +63,9 @@
 
 // [HORIZON-ADD] GunRework
 /obj/item/shield/get_extra_tooltip(mob/user)
-	var/datum/armor/armor = src.get_armor()
-	if(!armor.has_any_armor())
-		return ""
-
-	var/list/armor_lines = list()
-	armor_lines += "<br><tr><td><b>Shield Resists:</b></td></tr>"
-	for(var/damage_key in ARMOR_LIST_DAMAGE)
-		var/rating = armor.get_rating(damage_key)
-		var/armor_type = armor_to_protection_name(damage_key)
-		if(rating)
-			armor_lines += "<tr><td>[icon2html(DAMAGE_ICON_SET, user, armor_type)] [armor_type]</td><td>[armor_to_protection_class(rating)]</td></tr>"
-
-	if(block_chance)
-		armor_lines += "<tr><td>[icon2html(DAMAGE_ICON_SET, user, "BLOCK_CHANCE")] BLOCK:</td><td>[block_chance]%</td></tr>"
-
-	if(armor_lines.len)
-		return span_smallnotice("[armor_lines.Join(" ")]")
-
-	return ""
+	var/healthpercent = clamp(round((atom_integrity/max_integrity) * 100, 1), 0, 100)
+	. += "<br><tr><td><b>Integrity:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "INTEGRITY")] [healthpercent]%</td></tr>"
+	. += "<tr><td>Block:</td><td>[icon2html(DAMAGE_ICON_SET, user, "BLOCK_CHANCE")] [block_chance]%</td></tr>"
 // [/HORIZON-ADD]
 
 /obj/item/shield/examine(mob/user)
@@ -238,7 +222,7 @@
 	if(embedded_flash)
 		embedded_flash = new(src)
 		embedded_flash.set_light_flags(embedded_flash.light_flags | LIGHT_ATTACHED)
-		update_appearance(UPDATE_ICON)
+	 update_appearance(UPDATE_ICON)
 
 /obj/item/shield/riot/flash/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	if(istype(arrived, /obj/item/assembly/flash/handheld))

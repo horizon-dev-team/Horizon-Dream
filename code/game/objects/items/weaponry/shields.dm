@@ -222,7 +222,7 @@
 	if(embedded_flash)
 		embedded_flash = new(src)
 		embedded_flash.set_light_flags(embedded_flash.light_flags | LIGHT_ATTACHED)
-	 update_appearance(UPDATE_ICON)
+	update_appearance(UPDATE_ICON)
 
 /obj/item/shield/riot/flash/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	if(istype(arrived, /obj/item/assembly/flash/handheld))

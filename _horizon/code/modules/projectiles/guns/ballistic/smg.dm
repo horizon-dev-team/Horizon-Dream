@@ -151,6 +151,7 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/thump45
 	weapon_weight = WEAPON_MEDIUM
 	bolt_type = BOLT_TYPE_LOCKING
+	show_bolt_icon = FALSE
 	force = 10
 	recoil = 0.2
 	fire_delay = 1.7

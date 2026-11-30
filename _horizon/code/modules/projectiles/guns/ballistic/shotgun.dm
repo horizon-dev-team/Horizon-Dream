@@ -24,8 +24,8 @@
 	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_lockin.ogg'
 	rack_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_cycle.ogg'
 	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
-	safety_on_sound = '_horizon/sound/weapons/guns/safety3.aac'
-	safety_off_sound = '_horizon/sound/weapons/guns/safety3.aac'
+	safety_on_sound = '_horizon/sound/weapons/guns/safety1.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/safety2.ogg'
 	load_sound = '_horizon/sound/weapons/guns/shotgun/shell1.ogg'
 	load_sound_volume = 80
 	safety_off_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_safety2.ogg'

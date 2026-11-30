@@ -99,6 +99,8 @@
 		var/mob/living/carbon/human/shoter = user
 		if(shoter.is_holding(parent))
 			var/datum/hud/holder_hud = shoter.hud_used
+			if(!holder_hud)
+				return
 			hud = holder_hud.screen_objects[HUD_MOB_AMMO_COUNTER]
 			turn_on()
 		else

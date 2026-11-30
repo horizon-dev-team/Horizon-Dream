@@ -140,6 +140,9 @@
 /obj/item/ammo_casing/shotgun/buckshot/milspec
 	name = "milspec buckshot shell"
 	desc = "A 12 gauge buckshot shell, used by various paramilitaries and mercernary forces."
+	icon_state = "12g-spec-buckshot"
+	base_icon_state = "12g-spec-buckshot"
+	world_icon_state = "12g-buckshot"
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_buckshot/milspec
 
 /obj/item/ammo_casing/shotgun/buckshot/spent

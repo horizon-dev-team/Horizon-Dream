@@ -3,7 +3,7 @@
 	name = "ammo stack"
 	desc = "A stack of ammo."
 	icon = '_horizon/icons/obj/items/ammo/ammo_stacks.dmi'
-	icon_state = "c9mm"
+	icon_state = "c9mm-1"
 	base_icon_state = "c9mm"
 	item_flags = NO_PIXEL_RANDOM_DROP | NO_ANGLE_RANDOM_DROP
 	appearance_flags = TILE_BOUND|LONG_GLIDE|PIXEL_SCALE
@@ -407,9 +407,9 @@
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/bolas
 	name = "4g buckshot"
-	icon_state = "8g-1"
-	base_icon_state = "8g"
-	world_icon_state = "8g"
+	icon_state = "4g-1"
+	base_icon_state = "4g"
+	world_icon_state = "4g"
 	caliber = CALIBER_KS23
 	ammo_type = /obj/item/ammo_casing/shotgun/bolas/buckshot
 

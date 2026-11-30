@@ -382,7 +382,7 @@
 
 /// Full auto repeats single shots, while burst mode retains the configured length.
 /datum/unit_test/automatic_fire_selector/Run()
-	var/obj/item/gun/ballistic/automatic/gun = allocate(/obj/item/gun/ballistic/automatic/hd_gun/remis/smg/thump)
+	var/obj/item/gun/ballistic/automatic/gun = allocate(/obj/item/gun/ballistic/automatic/hd_gun/smg/thump)
 	var/datum/component/automatic_fire/autofire = gun.GetComponent(/datum/component/automatic_fire)
 	TEST_ASSERT(autofire, "Full-auto gun has no autofire component")
 	TEST_ASSERT_EQUAL(gun.burst_size, 1, "Full auto started by repeating whole bursts")

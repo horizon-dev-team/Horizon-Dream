@@ -1,5 +1,5 @@
 // grenade launcher
-/obj/item/gun/ballistic/revolver/grenadelauncher/hd_gun /batata
+/obj/item/gun/ballistic/revolver/grenadelauncher/hd_gun //batata
 	name = "40mm Batata Frita explosive fragmentation launcher"
 	desc = "A pump-operated grenade launcher that filled the need for yet another firearm instead of an important invention or update."
 

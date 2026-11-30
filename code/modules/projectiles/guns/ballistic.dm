@@ -143,7 +143,7 @@
 	/// Gives us an unique icon_state with an uncocked hammer, if we are a break action or revolver
 	var/uncocked_icon_state = FALSE
 	/// Unracking sound
-	var/unrack_sound = '_horizon/sound/weapons/guns/decock_generic.wav'
+	var/unrack_sound = '_horizon/sound/weapons/guns/decock_generic.ogg'
 	/// Volume of unracking sound
 	var/unrack_sound_volume = 40
 	/// Whether unracking sound should vary

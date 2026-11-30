@@ -46,7 +46,7 @@
 	var/ammo_band_icon_empty
 
 	// [HORIZON-ADD] GunRework
-	drop_sound = '_horizon/sound/weapons/mag_drop.wav'
+	drop_sound = '_horizon/sound/weapons/mag_drop.ogg'
 	pickup_sound = '_horizon/sound/weapons/mag_pickup.ogg'
 	var/tips_ammo = "bullet"
 	// [/HORIZON-ADD]

@@ -14,17 +14,17 @@
 	initial_caliber = CALIBER_357
 	alternative_caliber = CALIBER_38
 	alternative_ammo_misfires = FALSE
-	lock_back_sound = '_horizon/sound/weapons/guns/revolver/cylinder_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/cylinder_out.wav'
-	load_sound = '_horizon/sound/weapons/guns/revolver/load_bullet.wav'
-	eject_sound = '_horizon/sound/weapons/guns/revolver/revolver_eject.wav'
-	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/revolver/cylinder_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/cylinder_out.ogg'
+	load_sound = '_horizon/sound/weapons/guns/revolver/load_bullet.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/revolver/revolver_eject.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.ogg'
 	rack_sound = '_horizon/sound/weapons/guns/revolver/hammer.ogg'
 	fire_sound = '_horizon/sound/weapons/guns/revolver/revolver_fire.ogg'
 	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/revolver_fire.ogg'
-	equip_sound = '_horizon/sound/weapons/guns/pistol/pistol_holster.wav'
-	pickup_sound = '_horizon/sound/weapons/guns/pistol/pistol_draw.wav'
-	dry_fire_sound = '_horizon/sound/weapons/guns/revolver/empty_revolver.wav'
+	equip_sound = '_horizon/sound/weapons/guns/pistol/pistol_holster.ogg'
+	pickup_sound = '_horizon/sound/weapons/guns/pistol/pistol_draw.ogg'
+	dry_fire_sound = '_horizon/sound/weapons/guns/revolver/empty_revolver.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 12, \
 		"pixel_y" = 5, \
@@ -48,12 +48,12 @@
 	icon_state = "bladerunner"
 	base_icon_state = "bladerunner"
 	uncocked_icon_state = FALSE
-	fire_sound = '_horizon/sound/weapons/guns/revolver/gado.wav'
+	fire_sound = '_horizon/sound/weapons/guns/revolver/gado.ogg'
 	safety_on_sound = '_horizon/sound/weapons/guns/revolver/gado_safetyon.ogg'
 	safety_off_sound = '_horizon/sound/weapons/guns/revolver/gado_safetyoff.ogg'
-	lock_back_sound = '_horizon/sound/weapons/guns/revolver/gado_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/gado_out.wav'
-	rack_sound = '_horizon/sound/weapons/guns/revolver/gado_hammer.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/revolver/gado_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/gado_out.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/revolver/gado_hammer.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 13, \
 		"pixel_y" = 3, \
@@ -88,8 +88,8 @@
 		"recoil_angle_upper" = -10, \
 		"recoil_angle_lower" = -25, \
 	)
-	fire_sound = '_horizon/sound/weapons/guns/revolver/nova.wav'
-	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/nova_alt.wav'
+	fire_sound = '_horizon/sound/weapons/guns/revolver/nova.ogg'
+	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/nova_alt.ogg'
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/nova
 	can_modify_ammo = TRUE
 	initial_caliber = CALIBER_38
@@ -105,11 +105,11 @@
 	lefthand_file = '_horizon/icons/obj/items/guns/inhands/pistol_lefthand.dmi'
 	righthand_file = '_horizon/icons/obj/items/guns/inhands/pistol_righthand.dmi'
 	inhand_icon_state = "poppy"
-	fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.wav'
-	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/revolver/bigboy_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/bigboy_out.wav'
-	rack_sound = '_horizon/sound/weapons/guns/revolver/bigboy_hammer.wav'
+	fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.ogg'
+	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/revolver/bigboy_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/bigboy_out.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/revolver/bigboy_hammer.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 13, \
 		"pixel_y" = 3, \
@@ -132,10 +132,10 @@
 	icon_state = "rhino"
 	semi_auto = FALSE
 	base_icon_state = "rhino"
-	lock_back_sound = '_horizon/sound/weapons/guns/revolver/bigboy_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/bigboy_out.wav'
-	rack_sound = '_horizon/sound/weapons/guns/revolver/bigboy_hammer.wav'
-	fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/revolver/bigboy_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/revolver/bigboy_out.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/revolver/bigboy_hammer.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.ogg'
 	gunshot_animation_information = list("pixel_x" = 13, \
 										"pixel_y" = 3)
 	recoil_animation_information = list("recoil_angle_upper" = -25,

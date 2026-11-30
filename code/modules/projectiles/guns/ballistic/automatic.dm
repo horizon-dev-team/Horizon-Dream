@@ -571,7 +571,7 @@
 /obj/item/gun/ballistic/automatic
 	/// Position of the fire selector: 1 = semi, 2 = burst, 3 = full auto.
 	var/select = 3
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
 
 /obj/item/gun/ballistic/automatic/Initialize(mapload)
 	. = ..()

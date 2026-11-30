@@ -9,7 +9,6 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/ferromagnetic_lance
 	projectile_type = /obj/projectile/bullet/ferromagnetic_lance
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
-	/// How much charge the railgun cell spends to accelerate this rod.
 	var/energy_cost = 2000
 
 /obj/item/ammo_casing/ferromagnetic_lance/Initialize(mapload)

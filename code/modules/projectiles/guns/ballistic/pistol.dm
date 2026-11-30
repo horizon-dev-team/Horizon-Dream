@@ -250,13 +250,13 @@
 	desc = "A machine pistol made by some crazy italians, capable of shooting in 3-round bursts. \
 		Uses 9mm ammo. Has a threaded barrel for suppressors."
 	fire_sound = '_horizon/sound/weapons/guns/pistol/aps.ogg'
-	suppressed_sound = '_horizon/sound/weapons/guns/pistol/glock_suppressed.wav'
-	load_sound = '_horizon/sound/weapons/guns/pistol/aps_magin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/pistol/aps_magin.wav'
+	suppressed_sound = '_horizon/sound/weapons/guns/pistol/glock_suppressed.ogg'
+	load_sound = '_horizon/sound/weapons/guns/pistol/aps_magin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/pistol/aps_magin.ogg'
 	eject_sound = '_horizon/sound/weapons/guns/pistol/aps_magout.ogg'
 	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/aps_magout.ogg'
-	lock_back_sound = '_horizon/sound/weapons/guns/pistol/aps_lockback.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/aps_lockin.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/pistol/aps_lockback.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/aps_lockin.ogg'
 	rack_sound = '_horizon/sound/weapons/guns/pistol/aps_rack.ogg'
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'
 	icon_state = "b93r"

@@ -9,10 +9,10 @@
 	base_icon_state = "railgun"
 	//inhand_icon_state = "railgun"
 	//worn_icon_state = "railgun"
-	fire_sound = '_horizon/sound/weapons/guns/energy/railgun.wav'
+	fire_sound = '_horizon/sound/weapons/guns/energy/railgun.ogg'
 	vary_fire_sound = FALSE
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.wav'
+	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
 	accepted_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance
 	spawn_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance/loaded
 	bolt_type = BOLT_TYPE_STANDARD
@@ -77,7 +77,7 @@
 /obj/item/gun/ballistic/automatic/hd_gun/railgun/reset_fire_cd()
 	. = ..()
 	if(can_shoot())
-		playsound(src, '_horizon/sound/weapons/guns/energy/esgcharge.wav', 40, FALSE)
+		playsound(src, '_horizon/sound/weapons/guns/energy/esgcharge.ogg', 40, FALSE)
 
 /obj/item/gun/ballistic/automatic/hd_gun/railgun/get_extra_tooltip(mob/user)
 	. = ..()

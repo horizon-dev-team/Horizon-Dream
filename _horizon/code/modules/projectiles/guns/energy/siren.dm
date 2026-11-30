@@ -10,10 +10,10 @@
 	inhand_icon_state = "plasmarifle"
 	wielded_inhand_state = TRUE
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	fire_sound = '_horizon/sound/weapons/guns/energy/siren.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/energy/siren_safetyoff.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/energy/siren_safetyon.wav'
-	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.wav'
+	fire_sound = '_horizon/sound/weapons/guns/energy/siren.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/energy/siren_safetyoff.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/energy/siren_safetyon.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
 	vary_fire_sound = FALSE
 	cell_type = /obj/item/stock_parts/power_store/cell/high
 	charge_delay = 5

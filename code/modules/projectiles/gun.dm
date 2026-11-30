@@ -136,8 +136,8 @@
 		initialize_full_auto()
 	if(wielded_inhand_state)
 		AddComponent(/datum/component/two_handed, \
-			wieldsound = '_horizon/sound/weapons/guns/stock_open.wav', \
-			unwieldsound = '_horizon/sound/weapons/guns/stock_close.wav')
+			wieldsound = '_horizon/sound/weapons/guns/stock_open.ogg', \
+			unwieldsound = '_horizon/sound/weapons/guns/stock_close.ogg')
 	if(safety_flags & GUN_SAFETY_HAS_SAFETY)
 		add_item_action(/datum/action/item_action/toggle_safety)
 	if(length(attachment_slots))
@@ -902,11 +902,11 @@
 	/// Whether the stock is folded or not.
 	var/folded = TRUE
 	/// The sound it makes when you fold a stock
-	var/fold_open_sound = '_horizon/sound/weapons/guns/stock_open.wav'
+	var/fold_open_sound = '_horizon/sound/weapons/guns/stock_open.ogg'
 	/// The sound it makes when you unfold a stock.
-	var/fold_close_sound = '_horizon/sound/weapons/guns/stock_close.wav'
+	var/fold_close_sound = '_horizon/sound/weapons/guns/stock_close.ogg'
 	/// Every time you fiddle with the stock
-	var/fiddle = '_horizon/sound/effects/fiddle.wav'
+	var/fiddle = '_horizon/sound/weapons/guns/safety2.ogg'
 
 	// ~Attachment system
 	/// slot -> how many attachments fit in it. Null means the gun takes no attachments and gets no attachment mount.

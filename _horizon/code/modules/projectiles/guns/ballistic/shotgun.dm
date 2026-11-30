@@ -17,19 +17,19 @@
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
 	worn_icon_state = "shotgun"
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/shotgun.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/countryforold.wav'
-	pickup_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_draw.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_lock_back.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_lockin.wav'
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_cycle.wav'
-	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.wav'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/shotgun.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/countryforold.ogg'
+	pickup_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_draw.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_lock_back.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_lockin.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_cycle.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
 	safety_on_sound = '_horizon/sound/weapons/guns/safety3.aac'
 	safety_off_sound = '_horizon/sound/weapons/guns/safety3.aac'
-	load_sound = '_horizon/sound/weapons/guns/shotgun/shell1.wav'
+	load_sound = '_horizon/sound/weapons/guns/shotgun/shell1.ogg'
 	load_sound_volume = 80
-	safety_off_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_safety2.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_safety1.wav'
+	safety_off_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_safety2.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_safety1.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 24, \
 		"pixel_y" = 1, \
@@ -67,13 +67,13 @@
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 	worn_icon_state = "shotgun"
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.wav'
-	pickup_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_draw.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/shotgun.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/countryforold.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/db_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/db_out.wav'
-	load_sound = '_horizon/sound/weapons/guns/shotgun/db_load.wav'
+	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
+	pickup_sound = '_horizon/sound/weapons/guns/shotgun/shotgun_draw.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/shotgun.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/countryforold.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/db_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/db_out.ogg'
+	load_sound = '_horizon/sound/weapons/guns/shotgun/db_load.ogg'
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	gunshot_animation_information = list(
 		"pixel_x" = 24, \
@@ -103,11 +103,11 @@
 	weapon_weight = WEAPON_LIGHT
 	cylinder_wording = "barrel"
 	rack_sound = '_horizon/sound/weapons/guns/revolver/hammer.ogg'
-	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/db_in.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/db_out.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/comgun.wav'
-	load_sound = '_horizon/sound/weapons/guns/shotgun/db_load.wav'
+	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/db_in.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/db_out.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/comgun.ogg'
+	load_sound = '_horizon/sound/weapons/guns/shotgun/db_load.ogg'
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/bobox
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/bobox
 	slot_flags = ITEM_SLOT_BELT
@@ -166,8 +166,8 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/hd_gun
 	bolt_type = BOLT_TYPE_LOCKING
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lock_back.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lockin.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lock_back.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lockin.ogg'
 
 // BENELLI M4 SHOTGUN
 /obj/item/gun/ballistic/shotgun/automatic/hd_gun/combat
@@ -177,9 +177,9 @@
 	icon_state = "combat"
 	base_icon_state = "combat"
 	inhand_icon_state = "combat"
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/semigun.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/semigun_silenced.wav'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/semigun.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/semigun_silenced.ogg'
 	empty_indicator = FALSE
 	gunshot_animation_information = list(
 		"pixel_x" = 23, \
@@ -211,9 +211,9 @@
 	base_icon_state = "b2000"
 	bolt_wording = "slide"
 	empty_indicator = FALSE
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/semigun.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/semigun_silenced.wav'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/semigun.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/semigun_silenced.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 25, \
 		"pixel_y" = 1, \
@@ -240,9 +240,9 @@
 	semi_auto = FALSE
 	empty_indicator = FALSE
 	can_unsuppress = FALSE
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.wav'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 25, \
 		"pixel_y" = 1, \
@@ -277,14 +277,14 @@
 	casing_ejector = TRUE
 	bolt_type = BOLT_TYPE_STANDARD
 	empty_icon_state = TRUE
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/autogun_cycle.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/autogun_lock_back.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.wav'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/autogun_cycle.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/autogun_lock_back.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.ogg'
 	load_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magin.ogg'
 	load_empty_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magin.ogg'
 	eject_empty_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magout.ogg'
 	eject_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magout.ogg'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.wav'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.ogg'
 	load_sound_volume = 40
 	gunshot_animation_information = list(
 		"pixel_x" = 25, \
@@ -326,14 +326,14 @@
 	internal_magazine = FALSE
 	rack_sound_vary = FALSE
 	casing_ejector = TRUE
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/autogun_cycle.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/autogun_lock_back.wav'
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.wav'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/autogun_cycle.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/autogun_lock_back.ogg'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/rape_gun.ogg'
 	load_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magin.ogg'
 	load_empty_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magin.ogg'
 	eject_empty_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magout.ogg'
 	eject_sound = '_horizon/sound/weapons/guns/shotgun/autogun_magout.ogg'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.wav'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/belador_silenced.ogg'
 	load_sound_volume = 40
 	gunshot_animation_information = list(
 		"pixel_x" = 31, \
@@ -363,16 +363,16 @@
 	base_icon_state = "bolas"
 	inhand_icon_state = "bolas"
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/shot/bolas
-	fire_sound = '_horizon/sound/weapons/guns/shotgun/bolas.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/bolas_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/shotgun/bolas_load1.wav'
+	fire_sound = '_horizon/sound/weapons/guns/shotgun/bolas.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/shotgun/bolas_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/shotgun/bolas_load1.ogg'
 	client_recoil_animation_information = list(
 		"strength" = 1.5,
 		"duration" = 3.5,
 	)
-	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/bolas_lock_back.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/bolas_lockin.wav'
-	rack_sound = '_horizon/sound/weapons/guns/shotgun/bolas_pump.wav'
+	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/bolas_lock_back.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/bolas_lockin.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/shotgun/bolas_pump.ogg'
 	slot_flags = null
 	can_suppress = TRUE
 	suppressor_x_offset = 11
@@ -398,8 +398,8 @@
 	var/semi = FALSE
 	var/spas_semi_click = '_horizon/sound/weapons/guns/shotgun/spas_click.ogg'
 	foldable = TRUE
-	fold_open_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_open.wav'
-	fold_close_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_close.wav'
+	fold_open_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_open.ogg'
+	fold_close_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_close.ogg'
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/shot/spas
 
 

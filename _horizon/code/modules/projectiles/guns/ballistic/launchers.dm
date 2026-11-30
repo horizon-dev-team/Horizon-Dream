@@ -1,8 +1,8 @@
 // grenade launcher
 /obj/item/gun/ballistic/revolver/grenadelauncher/hd_gun
 	pin = /obj/item/firing_pin
-	pickup_sound = '_horizon/sound/weapons/guns/generic_draw.wav'
-	dry_fire_sound = '_horizon/sound/weapons/guns/empty.wav'
+	pickup_sound = '_horizon/sound/weapons/guns/generic_draw.ogg'
+	dry_fire_sound = '_horizon/sound/weapons/guns/empty.ogg'
 	carry_weight = 2.5 KILOGRAMS
 
 /obj/item/gun/ballistic/revolver/grenadelauncher/hd_gun/batata
@@ -15,11 +15,11 @@
 	icon_state = "chinalake"
 	base_icon_state = "chinalake"
 	cartridge_wording = "grenade"
-	fire_sound = '_horizon/sound/weapons/guns/launcher/batata.wav'
+	fire_sound = '_horizon/sound/weapons/guns/launcher/batata.ogg'
 	lock_back_sound = '_horizon/sound/weapons/guns/launcher/batata_lock_back.ogg'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/launcher/batata_lockin.wav'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/launcher/batata_lockin.ogg'
 	rack_sound = '_horizon/sound/weapons/guns/launcher/batata_rack.ogg'
-	load_sound = '_horizon/sound/weapons/guns/launcher/batata_load1.wav'
+	load_sound = '_horizon/sound/weapons/guns/launcher/batata_load1.ogg'
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/grenadelauncher/batata
 	pin = /obj/item/firing_pin
 	slot_flags = null

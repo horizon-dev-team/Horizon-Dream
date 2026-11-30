@@ -1,15 +1,15 @@
 /obj/item/gun/ballistic/automatic/hd_gun
 	inhand_icon_state = "generic"
 	worn_icon_state = "generic"
-	pickup_sound = '_horizon/sound/weapons/guns/generic_draw.wav'
-	dry_fire_sound = '_horizon/sound/weapons/guns/empty.wav'
+	pickup_sound = '_horizon/sound/weapons/guns/generic_draw.ogg'
+	dry_fire_sound = '_horizon/sound/weapons/guns/empty.ogg'
 	carry_weight = 2.5 KILOGRAMS
 	client_recoil_animation_information = list("strength" = 0.35, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/hd_gun/remis
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
-	drop_sound = '_horizon/sound/weapons/guns/drop_mediumgun.wav'
+	drop_sound = '_horizon/sound/weapons/guns/drop_mediumgun.ogg'
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	rack_sound_vary = FALSE
 	suppressed = SUPPRESSED_NONE
@@ -40,15 +40,15 @@
 	inhand_icon_state = "m4"
 	icon_state = "m4"
 	base_icon_state = "m4"
-	fire_sound = '_horizon/sound/weapons/guns/rifle/g3.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.wav'
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/g3.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.ogg'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
 
 /obj/item/gun/ballistic/automatic/hd_gun/remis/abyss/warfare/m545/add_attachment_slots()
 	..()
@@ -60,16 +60,16 @@
 	inhand_icon_state = "ak"
 	icon_state = "ak"
 	base_icon_state = "ak"
-	fire_sound = '_horizon/sound/weapons/guns/rifle/ak.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/ak_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/akmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/akmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.wav'
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/ak.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/ak_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/akmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/akmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.ogg'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
 
 /obj/item/gun/ballistic/automatic/hd_gun/remis/abyss/warfare/m545/ak/add_attachment_slots()
 	..()
@@ -90,15 +90,15 @@
 	burst_size = 3
 	empty_icon_state = FALSE
 	bolt_type = BOLT_TYPE_LOCKING
-	fire_sound = '_horizon/sound/weapons/guns/rifle/niggakiller.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/niggakiller_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/niggakiller.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/niggakiller_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.ogg'
 	lock_back_sound = '_horizon/sound/weapons/guns/rifle/mlockback.ogg'
 	bolt_drop_sound = '_horizon/sound/weapons/guns/rifle/mlockin.ogg'
 	force = 14
@@ -135,18 +135,18 @@
 	icon_state = "nikonov"
 	base_icon_state = "nikonov"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a545
-	fire_sound = '_horizon/sound/weapons/guns/rifle/ak.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/ak_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/akmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/akmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.wav'
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
-	fold_open_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_open.wav'
-	fold_close_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_close.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/ak.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/ak_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/akmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/akmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/akmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.ogg'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
+	fold_open_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_open.ogg'
+	fold_close_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_close.ogg'
 	force = 16
 	fire_delay = 2
 	burst_size = 2
@@ -187,14 +187,14 @@
 	base_icon_state = "g11"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a49234g11
 	fire_sound = '_horizon/sound/weapons/guns/rifle/g11.ogg'
-	load_sound = '_horizon/sound/weapons/guns/rifle/g11magin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/g11magin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/g11magout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/g11magout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/g11safety2.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/g11safety1.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/g11rack.wav'
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/g11safety1.wav'
+	load_sound = '_horizon/sound/weapons/guns/rifle/g11magin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/g11magin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/g11magout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/g11magout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/g11safety2.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/g11safety1.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/g11rack.ogg'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/g11safety1.ogg'
 	force = 12
 	fire_delay = 0.7
 	burst_size = 3
@@ -248,15 +248,15 @@
 	icon_state = "steyr"
 	base_icon_state = "steyr"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a556steyr
-	fire_sound = '_horizon/sound/weapons/guns/rifle/steyr.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/steyr_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/steyr.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/steyr_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/mmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/mrack.ogg'
 	actions_types = null
 	force = 12
 	suppressor_x_offset = 8
@@ -287,17 +287,17 @@
 	if(suppressed)
 		return ..()
 	var/sound_path = pick(
-		'_horizon/sound/weapons/guns/rifle/voice_steyr/cyberpunk.wav',
-		'_horizon/sound/weapons/guns/rifle/voice_steyr/consequences.wav',
-		'_horizon/sound/weapons/guns/rifle/voice_steyr/thefeds.wav',
+		'_horizon/sound/weapons/guns/rifle/voice_steyr/cyberpunk.ogg',
+		'_horizon/sound/weapons/guns/rifle/voice_steyr/consequences.ogg',
+		'_horizon/sound/weapons/guns/rifle/voice_steyr/thefeds.ogg',
 	)
 	var/monologue
 	switch(sound_path)
-		if('_horizon/sound/weapons/guns/rifle/voice_steyr/cyberpunk.wav')
+		if('_horizon/sound/weapons/guns/rifle/voice_steyr/cyberpunk.ogg')
 			monologue = "Cyberpunk is just a soyjack interpretation of the real world."
-		if('_horizon/sound/weapons/guns/rifle/voice_steyr/consequences.wav')
+		if('_horizon/sound/weapons/guns/rifle/voice_steyr/consequences.ogg')
 			monologue = "Now you know the consequences of your actions."
-		if('_horizon/sound/weapons/guns/rifle/voice_steyr/thefeds.wav')
+		if('_horizon/sound/weapons/guns/rifle/voice_steyr/thefeds.ogg')
 			monologue = "I hate the feds."
 	playsound(src, sound_path, 60, FALSE)
 	if(monologue)
@@ -327,15 +327,15 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a762svd
 	actions_types = null
 	burst_size = 1
-	fire_sound = '_horizon/sound/weapons/guns/rifle/svd.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/svd_silenced.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/svdmagin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/rifle/svdmagin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/rifle/svdmagout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/svdmagout.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/svd.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/svd_silenced.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/svdmagin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/rifle/svdmagin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/rifle/svdmagout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/svdmagout.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/aksafety2.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/aksafety1.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/akrack.ogg'
 	force = 13
 	carry_weight = 4 KILOGRAMS
 	custom_price = 30000
@@ -373,12 +373,12 @@
 	inhand_icon_state = "pedersen"
 	worn_icon_state = "pedersen"
 	fire_sound_volume = 100
-	fire_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_silenced.wav'
-	rack_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_boltout.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_boltin.wav'
-	drop_sound = '_horizon/sound/weapons/guns/drop_mediumgun.wav'
-	load_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_load1.wav'
+	fire_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_silenced.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_boltout.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_boltin.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_mediumgun.ogg'
+	load_sound = '_horizon/sound/weapons/guns/rifle/bolties/federson_load1.ogg'
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
@@ -415,10 +415,10 @@
 	load_empty_sound = '_horizon/sound/weapons/guns/rifle/g36_magin.ogg'
 	eject_sound = '_horizon/sound/weapons/guns/rifle/g36_magout.ogg'
 	eject_empty_sound = '_horizon/sound/weapons/guns/rifle/g36_magout.ogg'
-	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
-	rack_sound = '_horizon/sound/weapons/guns/smg/thump_rack.wav'
-	burst_select_sound = '_horizon/sound/weapons/guns/rifle/msafety.wav'
+	safety_off_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/smg/thump_rack.ogg'
+	burst_select_sound = '_horizon/sound/weapons/guns/rifle/msafety.ogg'
 	fold_open_sound = '_horizon/sound/weapons/guns/rifle/g36_fold.ogg'
 	fold_close_sound = '_horizon/sound/weapons/guns/rifle/g36_unfold.ogg'
 	force = 18

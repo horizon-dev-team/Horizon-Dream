@@ -7,23 +7,23 @@
 	carry_weight = 1 KILOGRAMS
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'
 	suppressed = SUPPRESSED_NONE
-	safety_off_sound = '_horizon/sound/weapons/guns/pistol/pistol_safety.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/pistol/pistol_safety.wav'
-	pickup_sound = '_horizon/sound/weapons/guns/pistol/pistol_draw.wav'
-	equip_sound = '_horizon/sound/weapons/guns/pistol/pistol_holster.wav'
-	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/pistol/pistol_lockback.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/pistol_lockin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/pistol/pistol_magout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/pistol_magout.wav'
+	safety_off_sound = '_horizon/sound/weapons/guns/pistol/pistol_safety.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/pistol/pistol_safety.ogg'
+	pickup_sound = '_horizon/sound/weapons/guns/pistol/pistol_draw.ogg'
+	equip_sound = '_horizon/sound/weapons/guns/pistol/pistol_holster.ogg'
+	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/pistol/pistol_lockback.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/pistol_lockin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/pistol/pistol_magout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/pistol_magout.ogg'
 	eject_sound_vary = FALSE
 	rack_sound_vary = FALSE
-	load_sound = '_horizon/sound/weapons/guns/pistol/pistol_magin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/pistol/pistol_magin.wav'
-	rack_sound = '_horizon/sound/weapons/guns/pistol/pistol_rack.wav'
+	load_sound = '_horizon/sound/weapons/guns/pistol/pistol_magin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/pistol/pistol_magin.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/pistol/pistol_rack.ogg'
 	w_class = WEIGHT_CLASS_NORMAL
 	suppressor_x_offset = 10
-	dry_fire_sound = '_horizon/sound/weapons/guns/empty.wav'
+	dry_fire_sound = '_horizon/sound/weapons/guns/empty.ogg'
 	client_recoil_animation_information = list("strength" = 0.35, "duration" = 2)
 
 // RUGER MKIV
@@ -59,8 +59,8 @@
 		"inactive_when_suppressed" = TRUE,
 	)
 	recoil_animation_information = list()
-	fire_sound = '_horizon/sound/weapons/guns/pistol/colt.wav'
-	rack_sound = '_horizon/sound/weapons/guns/pistol/pistol_rack.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/colt.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/pistol/pistol_rack.ogg'
 	force = 10
 	w_class = WEIGHT_CLASS_NORMAL
 	carry_weight = 1 KILOGRAMS
@@ -83,9 +83,9 @@
 	)
 	recoil_animation_information = list()
 	fire_sound = '_horizon/sound/weapons/guns/pistol/USP.ogg'
-	rack_sound = '_horizon/sound/weapons/guns/pistol/john_rack.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/pistol/john_lockback.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/john_lockin.wav'
+	rack_sound = '_horizon/sound/weapons/guns/pistol/john_rack.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/pistol/john_lockback.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/john_lockin.ogg'
 	accepted_magazine_type = /obj/item/ammo_box/magazine/u45
 	can_suppress = FALSE
 	force = 15
@@ -100,8 +100,8 @@
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'
 	icon_state = "combatmaster"
 	base_icon_state = "combatmaster"
-	fire_sound = '_horizon/sound/weapons/guns/pistol/combatmaster.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/pistol/combatmaster_silenced.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/combatmaster.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/pistol/combatmaster_silenced.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 15, \
 		"pixel_y" = 1, \
@@ -128,8 +128,8 @@
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'
 	icon_state = "glock"
 	base_icon_state = "glock"
-	fire_sound = '_horizon/sound/weapons/guns/pistol/glock.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/pistol/glock_suppressed.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/glock.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/pistol/glock_suppressed.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 15, \
 		"pixel_y" = 5, \
@@ -158,10 +158,10 @@
 	icon = '_horizon/icons/obj/items/guns/pistol.dmi'
 	icon_state = "ppk"
 	base_icon_state = "ppk"
-	fire_sound = '_horizon/sound/weapons/guns/pistol/walter.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/pistol/walter_silenced.wav'
-	safety_on_sound = '_horizon/sound/weapons/guns/pistol/walter_safety.wav'
-	safety_off_sound = '_horizon/sound/weapons/guns/pistol/walter_safety.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/walter.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/pistol/walter_silenced.ogg'
+	safety_on_sound = '_horizon/sound/weapons/guns/pistol/walter_safety.ogg'
+	safety_off_sound = '_horizon/sound/weapons/guns/pistol/walter_safety.ogg'
 	gunshot_animation_information = list(
 		"pixel_x" = 11, \
 		"pixel_y" = 1, \
@@ -234,10 +234,10 @@
 		"pixel_y" = 2, \
 	)
 	recoil_animation_information = list()
-	fire_sound = '_horizon/sound/weapons/guns/pistol/john.wav'
-	rack_sound = '_horizon/sound/weapons/guns/pistol/john_rack.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/pistol/john_lockback.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/john_lockin.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/john.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/pistol/john_rack.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/pistol/john_lockback.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/john_lockin.ogg'
 	force = 15
 	fire_delay = 2
 	accepted_magazine_type = /obj/item/ammo_box/magazine/john
@@ -268,15 +268,15 @@
 		"strength" = 1,
 		"duration" = 2,
 	)
-	fire_sound = '_horizon/sound/weapons/guns/pistol/pm9.wav'
-	suppressed_sound = '_horizon/sound/weapons/guns/pistol/pm9_suppressed.wav'
-	rack_sound = '_horizon/sound/weapons/guns/pistol/pm9_rack.wav'
-	lock_back_sound = '_horizon/sound/weapons/guns/pistol/pm9_lockback.wav'
-	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/pm9_lockin.wav'
-	load_sound = '_horizon/sound/weapons/guns/pistol/pm9_magin.wav'
-	load_empty_sound = '_horizon/sound/weapons/guns/pistol/pm9_magin.wav'
-	eject_sound = '_horizon/sound/weapons/guns/pistol/pm9_magout.wav'
-	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/pm9_magout.wav'
+	fire_sound = '_horizon/sound/weapons/guns/pistol/pm9.ogg'
+	suppressed_sound = '_horizon/sound/weapons/guns/pistol/pm9_suppressed.ogg'
+	rack_sound = '_horizon/sound/weapons/guns/pistol/pm9_rack.ogg'
+	lock_back_sound = '_horizon/sound/weapons/guns/pistol/pm9_lockback.ogg'
+	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/pm9_lockin.ogg'
+	load_sound = '_horizon/sound/weapons/guns/pistol/pm9_magin.ogg'
+	load_empty_sound = '_horizon/sound/weapons/guns/pistol/pm9_magin.ogg'
+	eject_sound = '_horizon/sound/weapons/guns/pistol/pm9_magout.ogg'
+	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/pm9_magout.ogg'
 	force = 15
 	fire_delay = 2
 	accepted_magazine_type = /obj/item/ammo_box/magazine/pm9

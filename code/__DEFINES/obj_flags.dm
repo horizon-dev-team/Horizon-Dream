@@ -83,6 +83,10 @@
 //if throwed, it wont have a randomized transform
 #define NO_ROTATE_RANDOM_THROW (1<<20)	// [HORIZON-ADD] - Rotate_Item
 #define NO_ANGLE_RANDOM_DROP (1<<21)	// [HORIZON-ADD] GunRework
+/// [HORIZON-ADD] world_icon element: cached "was in inventory" state.
+/// Lets the element skip appearance rebuilds on moves that do not cross the
+/// inventory <-> world line (physics-bounced casings moving turf to turf).
+#define WORLD_ICON_INVENTORY_STATE (1<<22)
 
 // Flags for the clothing_flags var on /obj/item/clothing
 

@@ -51,6 +51,9 @@
 	icon = 'icons/turf/walls/abductor_wall.dmi'
 */
 
+/turf/closed/wall/ice
+	icon = '_horizon/icons/turf/walls/snow.dmi'
+
 // MARK: Mineral
 /turf/closed/wall/mineral
 	blend_turfs = list(/turf/closed/wall/mineral)

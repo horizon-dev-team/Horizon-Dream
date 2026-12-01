@@ -53,3 +53,7 @@
 
 /datum/component/gun_attachment/silencer/integrated
 	feature_flags = ATTACH_NO_SPRITE
+
+/obj/item/attachment/silencer/special/integrated
+	name = "special silencer"
+	icon_state = "hksmgs-silencer"

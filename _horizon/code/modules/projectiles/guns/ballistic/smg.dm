@@ -6,6 +6,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 
 	// Icons
+	icon = '_horizon/icons/obj/items/guns/smg.dmi'
 	lefthand_file = '_horizon/icons/obj/items/guns/inhands/smg_lefthand.dmi'
 	righthand_file = '_horizon/icons/obj/items/guns/inhands/smg_righthand.dmi'
 
@@ -55,10 +56,10 @@
 	custom_price = 10000
 
 	// Icons
-	icon = '_horizon/icons/obj/items/guns/smg.dmi'
 	icon_state = "hksmg"
 	base_icon_state = "hksmg"
 	inhand_icon_state = "hksmg"
+	worn_icon_state = "hksmgs"
 
 	// Sound
 	rack_sound = '_horizon/sound/weapons/guns/smg/hksmg_rack.ogg'
@@ -201,10 +202,10 @@
 	can_suppress = TRUE
 	can_unsuppress = FALSE
 	w_class = WEIGHT_CLASS_SMALL
-	default_attachments = list(/obj/item/attachment/silencer/integrated)
+	default_attachments = list(/obj/item/attachment/silencer/special/integrated)
 
 	// Icons
-	icon_state = "hksmgs"
+	icon_state = "hksmg"
 	base_icon_state = "hksmgs"
 	inhand_icon_state = "hksmgs"
 	worn_icon_state = "hksmgs"

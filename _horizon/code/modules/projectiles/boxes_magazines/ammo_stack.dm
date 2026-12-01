@@ -215,8 +215,8 @@
 	icon_state = "c545-1"
 	base_icon_state = "c545"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_A223
 	max_ammo = 10
+	caliber = CALIBER_A223
 	ammo_type = /obj/item/ammo_casing/a223
 
 /obj/item/ammo_box/magazine/ammo_stack/a223/loaded
@@ -238,8 +238,8 @@
 	icon_state = "c762-1"
 	base_icon_state = "c762"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_A762
 	max_ammo = 5
+	caliber = CALIBER_A762
 	ammo_type = /obj/item/ammo_casing/a762
 
 /obj/item/ammo_box/magazine/ammo_stack/a762/loaded
@@ -250,8 +250,8 @@
 	icon_state = "c545-1"
 	base_icon_state = "c545"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_A556
 	max_ammo = 10
+	caliber = CALIBER_A556
 	ammo_type = /obj/item/ammo_casing/a556
 
 /obj/item/ammo_box/magazine/ammo_stack/a556/loaded
@@ -262,8 +262,8 @@
 	icon_state = "c545-1"
 	base_icon_state = "c545"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_545
 	max_ammo = 10
+	caliber = CALIBER_545
 	ammo_type = /obj/item/ammo_casing/a545
 
 /obj/item/ammo_box/magazine/ammo_stack/a545/loaded
@@ -285,8 +285,8 @@
 	icon_state = "flechette-1"
 	base_icon_state = "flechette"
 	world_icon_state = "flechette"
-	caliber = CALIBER_FLECHETTE
 	max_ammo = 5
+	caliber = CALIBER_FLECHETTE
 	ammo_type = /obj/item/ammo_casing/a556steyr
 
 /obj/item/ammo_box/magazine/ammo_stack/a556steyr/loaded
@@ -297,8 +297,8 @@
 	icon_state = "c762-1"
 	base_icon_state = "c762"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_54R
 	max_ammo = 5
+	caliber = CALIBER_54R
 	ammo_type = /obj/item/ammo_casing/a762svd
 
 /obj/item/ammo_box/magazine/ammo_stack/a762svd/loaded
@@ -310,8 +310,8 @@
 	icon_state = "c762-1"
 	base_icon_state = "c762"
 	world_icon_state = "sl-casing"
-	caliber = CALIBER_51
 	max_ammo = 5
+	caliber = CALIBER_51
 	ammo_type = /obj/item/ammo_casing/a762x51
 
 /obj/item/ammo_box/magazine/ammo_stack/a762x51/loaded

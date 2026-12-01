@@ -4,6 +4,7 @@
 	name = ".357 bullet casing"
 	desc = "A .357 bullet casing."
 	world_icon_state = "s-casing-black"
+	world_icon_state_empty = "s-casing-empty"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c357
 	caliber = CALIBER_357_38
 	misfire_increment = 50

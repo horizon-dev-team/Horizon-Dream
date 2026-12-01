@@ -51,8 +51,10 @@
 
 	/// Icon used for the casing while it lies on the floor (world_icon element swaps to it outside inventories).
 	var/world_icon = '_horizon/icons/obj/items/ammo/casings_world.dmi'
-	/// Icon state used for the world sprite. "-live" is appended while the casing still holds a projectile.
+	/// Icon state used for the world sprite while a projectile is loaded.
 	var/world_icon_state = "s-casing"
+	/// Optional override for the spent casing world state when the default "[world_icon_state]-empty" state does not exist.
+	var/world_icon_state_empty
 	/// Ammo stack type two of these casings merge into when clicked together.
 	var/obj/item/ammo_box/magazine/stack_type
 // [/HORIZON-ADD]
@@ -166,7 +168,13 @@
 /// world sprite proc for the world_icon element.
 /obj/item/ammo_casing/proc/update_icon_world()
 	icon = world_icon
-	icon_state = "[initial(world_icon_state)][!loaded_projectile ? "-empty" : null]"
+	if(loaded_projectile)
+		icon_state = initial(world_icon_state)
+	else
+		var/empty_icon_state = initial(world_icon_state_empty)
+		if(!empty_icon_state)
+			empty_icon_state = "[initial(world_icon_state)]-empty"
+		icon_state = empty_icon_state
 	return UPDATE_ICON_STATE | UPDATE_OVERLAYS
 // [/HORIZON-ADD]
 

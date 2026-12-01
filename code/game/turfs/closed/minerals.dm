@@ -1034,7 +1034,7 @@
 	if(stage != GIBTONITE_UNSTRUCK)
 		return
 
-	activated_overlay = mutable_appearance('icons/turf/smoothrocks_overlays.dmi', "rock_Gibtonite_inactive", ON_EDGED_TURF_LAYER) //shows in gaps between pulses if there are any
+	activated_overlay = mutable_appearance('icons/turf/smoothrocks_overlays.dmi', "rock_Gibtonite_inactive", ON_EDGED_TURF_LAYER, src, ABOVE_GAME_PLANE) // [HORIZON-EDIT] Shadow-Render: rock is drawn on ABOVE_GAME_PLANE, the overlay must be on it too //shows in gaps between pulses if there are any
 	activated_overlay.pixel_x = 2
 	activated_overlay.pixel_y = 2
 	add_overlay(activated_overlay)
@@ -1055,7 +1055,7 @@
 /turf/closed/mineral/gibtonite/proc/countdown(notify_admins = FALSE)
 	set waitfor = FALSE
 	while(istype(src, /turf/closed/mineral/gibtonite) && stage == GIBTONITE_ACTIVE && det_time > 0 && mineral_amt >= 1)
-		var/mutable_appearance/boom_overlay = mutable_appearance('icons/turf/smoothrocks_overlays.dmi', "rock_Gibtonite_active", ON_EDGED_TURF_LAYER + 0.1)
+		var/mutable_appearance/boom_overlay = mutable_appearance('icons/turf/smoothrocks_overlays.dmi', "rock_Gibtonite_active", ON_EDGED_TURF_LAYER + 0.1, src, ABOVE_GAME_PLANE)
 		boom_overlay.pixel_x = 2
 		boom_overlay.pixel_y = 2
 		flick_overlay_view(boom_overlay, 0.5 SECONDS) //makes the animation pulse one time per tick

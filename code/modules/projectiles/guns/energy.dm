@@ -10,12 +10,16 @@
 	/// What type of power cell this uses
 	var/obj/item/stock_parts/power_store/cell
 	var/cell_type = /obj/item/stock_parts/power_store/cell
+	// [HORIZON-ADD] GunRework: removable cells
+	/// Cell type that can be swapped in by hand. Null means the cell is integrated and cannot be removed.
+	var/accepted_cell_type
+	// [/HORIZON-ADD]
 	///if the weapon has custom icons for individual ammo types it can switch between. ie disabler beams, taser, laser/lethals, ect.
 	var/modifystate = FALSE
 	var/list/ammo_type = list(/obj/item/ammo_casing/energy)
 	///The state of the select fire switch. Determines from the ammo_type list what kind of shot is fired next.
 	var/select = 1
-	///If the user can select the firemode through attack_self.
+	///If the user can select the firemode through the toggle firemode action.
 	var/can_select = TRUE
 	///Can it be charged in a recharger?
 	var/can_charge = TRUE
@@ -61,7 +65,8 @@
 
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
 	// What percentage of the full battery a shot will expend
-	var/shot_cost_percent = round(clamp(shot.e_cost / cell.maxcharge, 0, 1) * 100)
+	// [HORIZON-EDIT] GunRework: the cell may be ejected
+	var/shot_cost_percent = cell ? round(clamp(shot.e_cost / cell.maxcharge, 0, 1) * 100) : 0
 	// Ignore this on oversized/infinite cells or ammo without cost
 	if(shot_cost_percent > 0 && shot_cost_percent < 100)
 		// The total amount of shots the fully charged energy gun can fire before running out
@@ -80,7 +85,7 @@
 
 /obj/item/gun/energy/emp_act(severity)
 	. = ..()
-	if(!(. & EMP_PROTECT_CONTENTS))
+	if(!(. & EMP_PROTECT_CONTENTS) && cell) // [HORIZON-EDIT] GunRework: the cell may be ejected
 		cell.use(round(cell.charge / emp_resistance / severity))
 		chambered = null //we empty the chamber
 		recharge_newshot() //and try to charge a new shot
@@ -105,6 +110,10 @@
 	cell.resistance_flags |= BOMB_PROOF
 	cell.custom_materials = null //do not give printed energy guns more mats than they already have.
 	update_ammo_types()
+	// [HORIZON-ADD] GunRework: firemode is switched with an action button, like on ballistic guns
+	if(ammo_type.len > 1 && can_select)
+		add_item_action(/datum/action/item_action/toggle_firemode)
+	// [/HORIZON-ADD]
 	recharge_newshot(TRUE)
 	if(selfcharge)
 		START_PROCESSING(SSobj, src)
@@ -114,6 +123,15 @@
 
 /obj/item/gun/energy/add_weapon_description()
 	AddElement(/datum/element/weapon_description, attached_proc = PROC_REF(add_notes_energy))
+
+// [HORIZON-ADD] GunRework
+/obj/item/gun/energy/get_extra_tooltip(mob/user)
+	. = ..()
+	if(cell)
+		. += "<br><tr><td><b>Capacity:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "ammo_charge")][CEILING(cell.percent(), 1)]%</td></tr>"
+	else
+		. += span_warning("It has no power cell installed.")
+// [/HORIZON-ADD]
 
 /**
  *
@@ -186,13 +204,56 @@
 			recharge_newshot(TRUE)
 		update_appearance()
 
-/obj/item/gun/energy/attack_self(mob/living/user as mob)
-	. = ..()
-	if(.)
-		return
-
-	if(ammo_type.len > 1 && can_select)
+// [HORIZON-EDIT] GunRework: attack_self no longer switches the firemode (it wields two-handed guns), the action button does
+/obj/item/gun/energy/ui_action_click(mob/user, actiontype)
+	if(istype(actiontype, /datum/action/item_action/toggle_firemode))
 		select_fire(user)
+	else
+		return ..()
+// [/HORIZON-EDIT]
+
+// [HORIZON-ADD] GunRework: removable cells
+/// Swaps a cell in by hand, an inserted cell is ejected first.
+/obj/item/gun/energy/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	. = ..()
+	if(. || !accepted_cell_type || !istype(tool, accepted_cell_type))
+		return .
+	if(cell)
+		eject_cell(user, FALSE)
+	if(!user.transferItemToLoc(tool, src))
+		balloon_alert(user, "stuck to your hand!")
+		return ITEM_INTERACT_FAILURE
+	cell = tool
+	var/obj/item/stock_parts/power_store/new_cell = tool
+	playsound(src, new_cell.charge ? 'sound/items/weapons/gun/general/magazine_insert_full.ogg' : 'sound/items/weapons/gun/general/magazine_insert_empty.ogg', 40, TRUE)
+	balloon_alert(user, "cell loaded")
+	recharge_newshot(TRUE)
+	update_appearance()
+	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
+	return ITEM_INTERACT_SUCCESS
+
+/// Takes the cell out into the user's hands. Exited() clears our reference.
+/obj/item/gun/energy/proc/eject_cell(mob/user, display_message = TRUE)
+	if(!cell)
+		return FALSE
+	var/obj/item/stock_parts/power_store/old_cell = cell
+	playsound(src, old_cell.charge ? 'sound/items/weapons/gun/general/magazine_remove_full.ogg' : 'sound/items/weapons/gun/general/magazine_remove_empty.ogg', 40, TRUE)
+	// A wielded two-handed gun parks an offhand dummy in the other hand, so unwield first or the cell hits the floor.
+	var/datum/component/two_handed/two_handed_component = GetComponent(/datum/component/two_handed)
+	if(two_handed_component?.wielded)
+		two_handed_component.unwield(user)
+	user.put_in_hands(old_cell)
+	if(display_message)
+		balloon_alert(user, "cell unloaded")
+	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
+	return TRUE
+
+/obj/item/gun/energy/attack_hand(mob/user, list/modifiers)
+	if(accepted_cell_type && cell && loc == user && user.is_holding(src))
+		eject_cell(user)
+		return
+	return ..()
+// [/HORIZON-ADD]
 
 /obj/item/gun/energy/can_shoot()
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]

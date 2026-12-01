@@ -259,7 +259,7 @@
 	if(get_dist(shooter, target) <= 0)
 		target = get_step(shooter, shooter.dir) //Shoot in the direction faced if the mouse is on the same tile as we are.
 		target_loc = target
-	else if(!CAN_THEY_SEE(target, shooter))
+	else if(!CAN_SEE_RANGED(target, shooter, (maxviewdist(shooter.client.view) - 1) / 2)) // [HORIZON-EDIT] GunRework - autofire range follows the client's actual viewport, not a fixed 7 tiles
 		stop_autofiring() //Elvis has left the building.
 		return FALSE
 	shooter.face_atom(target)
@@ -292,10 +292,12 @@
 	if(!can_shoot())
 		shoot_with_empty_chamber(shooter)
 		return FALSE
+	/* // [HORIZON-EDIT] GunRework
 	var/obj/item/bodypart/other_hand = shooter.has_hand_for_held_index(shooter.get_inactive_hand_index())
 	if(weapon_weight == WEAPON_HEAVY && (shooter.get_inactive_held_item() || !other_hand))
 		balloon_alert(shooter, "use both hands!")
 		return FALSE
+	*/ // [/HORIZON-EDIT]
 	return TRUE
 
 

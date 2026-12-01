@@ -70,7 +70,6 @@
 #include "code\modules\physics\physics_SS.dm"
 #include "code\modules\physics\physics_tester.dm"
 #include "code\modules\projectiles\ammunition\energy.dm"
-#include "code\modules\projectiles\ammunition\ferromagnetic.dm"
 #include "code\modules\projectiles\attachments\_attachment.dm"
 #include "code\modules\projectiles\attachments\ammo_counter.dm"
 #include "code\modules\projectiles\attachments\bayonet.dm"

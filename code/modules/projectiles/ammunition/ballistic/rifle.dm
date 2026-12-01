@@ -332,15 +332,24 @@
 	projectile_type = /obj/projectile/bullet/a276
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a276
 
-// 40mm grenade for the hd_gun "chips launcher"
-/obj/item/ammo_casing/l40mm
-	name = "40mm HE shell"
-	desc = "A cased high explosive grenade that can only be activated once fired out of a grenade launcher."
-	caliber = CALIBER_40MM
+/obj/item/ammo_casing/ferromagnetic_lance
+	name = "ferromagnetic lance"
+	desc = "A heavy and incredibly dense alloy rod. Useless without a railgun to accelerate it."
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
-	world_icon = '_horizon/icons/obj/items/ammo/casings.dmi'
-	world_icon_state = "40mmHE"
-	icon_state = "40mmHE"
-	base_icon_state = "40mmHE"
-	projectile_type = /obj/projectile/bullet/l40mm
+	icon_state = "lance"
+	base_icon_state = "lance"
+	world_icon_state = "lance"
+	caliber = CALIBER_FERRO_LANCE
+	stack_type = /obj/item/ammo_box/magazine/ammo_stack/ferromagnetic_lance
+	projectile_type = /obj/projectile/bullet/ferromagnetic_lance
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT)
+	var/energy_cost = 2000
+
+/obj/item/ammo_casing/ferromagnetic_lance/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/caseless, FALSE)
+
+/obj/item/ammo_casing/ferromagnetic_lance/update_icon_state()
+	. = ..()
+	icon_state = base_icon_state
 // [/HORIZON-ADD]

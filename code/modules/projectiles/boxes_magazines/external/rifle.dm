@@ -197,4 +197,18 @@
 	. = ..()
 	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 */
+
+/obj/item/ammo_box/magazine/ferromagnetic_lance
+	name = "ferromagnetic lance magazine"
+	desc = "A magazine for the railgun. Holds five ferromagnetic lances."
+	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
+	icon_state = "railgun"
+	base_icon_state = "railgun"
+	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance
+	caliber = CALIBER_FERRO_LANCE
+	max_ammo = 5
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
+	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
+	pickup_sound = '_horizon/sound/weapons/plastic_pickup.ogg'
 // [/HORIZON-ADD]

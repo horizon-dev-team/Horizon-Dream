@@ -113,6 +113,9 @@
 	icon = '_horizon/icons/obj/doors/airlocks/fakedoor.dmi'
 
 // MARK: Assembly
+/obj/structure/door_assembly
+	icon = '_horizon/icons/obj/doors/airlocks/station/public.dmi'
+
 /obj/structure/door_assembly/door_assembly_public
 	icon = '_horizon/icons/obj/doors/airlocks/station2/glass.dmi'
 	overlays_file = '_horizon/icons/obj/doors/airlocks/station2/overlays.dmi'

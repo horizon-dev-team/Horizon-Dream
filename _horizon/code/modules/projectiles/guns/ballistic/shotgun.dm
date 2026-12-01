@@ -197,6 +197,8 @@
 
 /obj/item/gun/ballistic/shotgun/automatic/hd_gun
 	bolt_type = BOLT_TYPE_LOCKING
+	worn_icon_state = "shotgun"
+	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lock_back.ogg'
 	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lockin.ogg'
 

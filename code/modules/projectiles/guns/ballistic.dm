@@ -752,21 +752,26 @@
 	. = ..() //The gun actually firing
 	postfire_empty_checks(.)
 
-//ATTACK HAND IGNORING PARENT RETURN VALUE
+// A left-click from the free hand uses the parent attack_hand() to move the gun
+// into the active hand. A right-click from that other hand manually unloads it.
 /obj/item/gun/ballistic/attack_hand(mob/user, list/modifiers)
-	// [HORIZON-ADD] GunRework: pull rounds out of an open break-action cylinder
-	if(cylinder_open && user.is_holding(src))
-		add_fingerprint(user)
-		var/obj/item/ammo_casing/casing = pull_cylinder_round()
-		if(casing)
-			casing.forceMove(drop_location())
-			user.put_in_hands(casing)
-			update_appearance()
-			SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD) // [HORIZON-ADD] GunRework
-			return
-	if(!internal_magazine && loc == user && user.is_holding(src) && magazine)
-		eject_magazine(user)
-		return
+	if(user?.is_holding(src) && LAZYACCESS(modifiers, RIGHT_CLICK))
+		// Right-click on an open break-action gun removes one casing from its cylinder.
+		if(cylinder_open)
+			add_fingerprint(user)
+			var/obj/item/ammo_casing/casing = pull_cylinder_round()
+			if(casing)
+				casing.forceMove(drop_location())
+				user.put_in_hands(casing)
+				update_appearance()
+				SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD)
+			return TRUE
+
+		// Right-click ejects a detachable magazine. Internal magazines stay in place.
+		if(!internal_magazine && magazine)
+			eject_magazine(user)
+		return TRUE
+
 	return ..()
 
 /obj/item/gun/ballistic/attack_self(mob/living/user)

@@ -105,11 +105,11 @@
 	custom_price = 20000
 
 	// Icons
-	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "vityaz"
 	base_icon_state = "vityaz"
 	inhand_icon_state = "vityaz"
 	worn_icon_state = "vityaz"
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 
 	// Sound
 	load_sound = '_horizon/sound/weapons/guns/smg/hksmg_magin.ogg'
@@ -155,11 +155,11 @@
 	suppressor_x_offset = 6
 
 	// Icons
-	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "ump"
 	base_icon_state = "ump"
 	inhand_icon_state = "ump"
 	worn_icon_state = "ump"
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 
 	// Sound
 	lock_back_sound = '_horizon/sound/weapons/guns/smg/thump_lockback.ogg'
@@ -248,11 +248,11 @@
 	custom_price = 20000
 
 	// Icons
-	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "uzi"
 	base_icon_state = "uzi"
 	inhand_icon_state = "uzi"
 	worn_icon_state = "uzi"
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 
 	// Sound
 	load_sound = '_horizon/sound/weapons/guns/smg/bolsa_magin.ogg'

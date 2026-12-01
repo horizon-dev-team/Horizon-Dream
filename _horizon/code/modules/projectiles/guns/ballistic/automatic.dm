@@ -88,15 +88,8 @@
 	fold_close_sound = '_horizon/sound/weapons/guns/rifle/ak_stock_close.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 32, \
-		"pixel_y" = 3, \
-		"inactive_when_suppressed" = TRUE, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.2,
-		"duration" = 1,
-	)
+	gunshot_animation_information = list("pixel_x" = 32, "pixel_y" = 3, "inactive_when_suppressed" = TRUE)
+	client_recoil_animation_information = list("strength" = 0.2, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/assault_545/abyss/add_attachment_slots()
 	..()
@@ -170,14 +163,8 @@
 	bolt_drop_sound = '_horizon/sound/weapons/guns/rifle/mlockin.ogg'
 
 	// Animations
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -25, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.2,
-		"duration" = 1,
-	)
+	recoil_animation_information = list("recoil_angle_upper" = -15, "recoil_angle_lower" = -25)
+	client_recoil_animation_information = list("strength" = 0.2, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/winter/add_attachment_slots()
 	..()
@@ -215,20 +202,14 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 21, \
-		"pixel_y" = -1, \
+		"pixel_x" = 21, "pixel_y" = -1, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -10, "recoil_angle_lower" = -20, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.3,
-		"duration" = 2,
-	)
+	client_recoil_animation_information = list("strength" = 0.3, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/steyr
 	name = "\improper Selo-Selo ACR Prototype Flechette-Firing Assault Rifle"
@@ -257,20 +238,14 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 29, \
-		"pixel_y" = 0, \
+		"pixel_x" = 29, "pixel_y" = 0, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -10, "recoil_angle_lower" = -20, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.1,
-		"duration" = 1,
-	)
+	client_recoil_animation_information = list("strength" = 0.1, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/steyr/add_attachment_slots()
 	..()
@@ -343,18 +318,11 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 43, \
-		"pixel_y" = 2, \
+		"pixel_x" = 43, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE, \
 	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -18, \
-		"recoil_angle_lower" = -25, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.5,
-		"duration" = 2,
-	)
+	recoil_animation_information = list("recoil_angle_upper" = -18, "recoil_angle_lower" = -25)
+	client_recoil_animation_information = list("strength" = 0.5, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/svd/add_attachment_slots()
 	..()
@@ -398,14 +366,10 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 36, \
-		"pixel_y" = 3, \
+		"pixel_x" = 36, "pixel_y" = 3, \
 		"inactive_when_suppressed" = TRUE, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.18,
-		"duration" = 1,
-	)
+	client_recoil_animation_information = list("strength" = 0.18, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/g36/add_attachment_slots()
 	..()

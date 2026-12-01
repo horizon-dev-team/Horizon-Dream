@@ -42,10 +42,7 @@
 	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
 
 	// Animations
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -25
-		)
+	recoil_animation_information = list("recoil_angle_upper" = -15, "recoil_angle_lower" = -25)
 	client_recoil_animation_information = list("strength" = 5.5, "duration" = 15)
 
 	// Variables

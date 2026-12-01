@@ -49,13 +49,9 @@
 	vary_fire_sound = FALSE
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 0,
-		)
+	gunshot_animation_information = list("pixel_x" = 16, "pixel_y" = 0)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -30
+		"recoil_angle_upper" = -15, "recoil_angle_lower" = -30
 		)
 
 /obj/item/gun/energy/hd_gun/esg/update_overlays()

@@ -45,11 +45,10 @@
 	// Animations
 	gunshot_animation_information = list(
 		"icon_state" = "boltshot", \
-		"pixel_x" = 18, \
-		"pixel_y" = 3)
+		"pixel_x" = 18, "pixel_y" = 3)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -25)
+		"recoil_angle_upper" = -15, "recoil_angle_lower" = -25
+		)
 
 /obj/item/gun/energy/hd_gun/heavy_plasma/siren/Initialize(mapload)
 	. = ..()

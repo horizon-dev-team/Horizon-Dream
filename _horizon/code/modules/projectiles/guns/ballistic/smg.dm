@@ -75,20 +75,14 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 2, \
+		"pixel_x" = 15, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -10, "recoil_angle_lower" = -20, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.1,
-		"duration" = 1,
-	)
+	client_recoil_animation_information = list("strength" = 0.1, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/solitario/add_attachment_slots()
 	..()
@@ -129,20 +123,14 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 2, \
+		"pixel_x" = 15, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -10, "recoil_angle_lower" = -20, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.15, \
-		"duration" = 1, \
-	)
+	client_recoil_animation_information = list("strength" = 0.15, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/bastardo/add_attachment_slots()
 	..()
@@ -184,10 +172,7 @@
 	suppressed_sound = '_horizon/sound/weapons/guns/smg/thump_silenced.ogg'
 
 	// Animations
-	client_recoil_animation_information = list(
-		"strength" = 0.25, \
-		"duration" = 1, \
-	)
+	client_recoil_animation_information = list("strength" = 0.25, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/thump/add_attachment_slots()
 	..()
@@ -229,10 +214,7 @@
 	suppressed_sound = '_horizon/sound/weapons/guns/smg/hksmg380_silenced.ogg'
 
 	// Animations
-	client_recoil_animation_information = list(
-		"strength" = 0.15, \
-		"duration" = 1, \
-	)
+	client_recoil_animation_information = list("strength" = 0.15, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/solitario/suppressed/add_attachment_slots()
 	..()
@@ -284,20 +266,14 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 21, \
-		"pixel_y" = 5, \
+		"pixel_x" = 21, "pixel_y" = 5, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -10, "recoil_angle_lower" = -20, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
-	client_recoil_animation_information = list(
-		"strength" = 0.2,
-		"duration" = 1,
-	)
+	client_recoil_animation_information = list("strength" = 0.2, "duration" = 1)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/bolsa/add_attachment_slots()
 	..()

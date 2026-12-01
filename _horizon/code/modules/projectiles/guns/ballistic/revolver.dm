@@ -34,18 +34,9 @@
 	dry_fire_sound = '_horizon/sound/weapons/guns/revolver/empty_revolver.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 12, \
-		"pixel_y" = 5, \
-	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -30, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.5,
-		"duration" = 2.5,
-	)
+	gunshot_animation_information = list("pixel_x" = 12, "pixel_y" = 5, )
+	recoil_animation_information = list("recoil_angle_upper" = -15, "recoil_angle_lower" = -30)
+	client_recoil_animation_information = list("strength" = 0.5, "duration" = 2.5)
 
 // CATTLE REVOLVER
 /obj/item/gun/ballistic/revolver/hd_gun/gado
@@ -72,18 +63,9 @@
 	rack_sound = '_horizon/sound/weapons/guns/revolver/gado_hammer.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 13, \
-		"pixel_y" = 3, \
-	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -15,
-		"recoil_angle_lower" = -30, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.5,
-		"duration" = 2.5,
-	)
+	gunshot_animation_information = list("pixel_x" = 13, "pixel_y" = 3)
+	recoil_animation_information = list("recoil_angle_upper" = -15, "recoil_angle_lower" = -30)
+	client_recoil_animation_information = list("strength" = 0.5, "duration" = 2.5)
 
 // NAMBU REVOLVER
 /obj/item/gun/ballistic/revolver/hd_gun/nova
@@ -109,14 +91,8 @@
 	alternative_fire_sound = '_horizon/sound/weapons/guns/revolver/nova_alt.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 13, \
-		"pixel_y" = 3, \
-	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -25, \
-	)
+	gunshot_animation_information = list("pixel_x" = 13, "pixel_y" = 3)
+	recoil_animation_information = list("recoil_angle_upper" = -10, "recoil_angle_lower" = -25)
 
 // Poppy
 /obj/item/gun/ballistic/revolver/hd_gun/poppy
@@ -143,18 +119,9 @@
 	rack_sound = '_horizon/sound/weapons/guns/revolver/bigboy_hammer.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 13, \
-		"pixel_y" = 3, \
-	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -25, \
-		"recoil_angle_lower" = -30, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.8,
-		"duration" = 3,
-	)
+	gunshot_animation_information = list("pixel_x" = 13, "pixel_y" = 3)
+	recoil_animation_information = list("recoil_angle_upper" = -25, "recoil_angle_lower" = -30)
+	client_recoil_animation_information = list("strength" = 0.8, "duration" = 3)
 
 // CHIAPPA RHINO
 /obj/item/gun/ballistic/revolver/hd_gun/rhino
@@ -177,7 +144,5 @@
 	fire_sound = '_horizon/sound/weapons/guns/revolver/bigboy.ogg'
 
 	// Animations
-	gunshot_animation_information = list("pixel_x" = 13, \
-										"pixel_y" = 3)
-	recoil_animation_information = list("recoil_angle_upper" = -25,
-										"recoil_angle_lower" = -50)
+	gunshot_animation_information = list("pixel_x" = 13, "pixel_y" = 3)
+	recoil_animation_information = list("recoil_angle_upper" = -25, "recoil_angle_lower" = -50)

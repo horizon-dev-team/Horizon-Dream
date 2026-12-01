@@ -45,8 +45,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 24, \
-		"pixel_y" = 1, \
+		"pixel_x" = 24, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -5, \
 	)
@@ -90,8 +89,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 24, \
-		"pixel_y" = 1, \
+		"pixel_x" = 24, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
@@ -184,8 +182,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 25, \
-		"pixel_y" = 1, \
+		"pixel_x" = 25, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -4, \
 	)
@@ -225,8 +222,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 23, \
-		"pixel_y" = 1, \
+		"pixel_x" = 23, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -4, \
 	)
@@ -266,8 +262,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 25, \
-		"pixel_y" = 1, \
+		"pixel_x" = 25, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -5, \
 	)
@@ -305,8 +300,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 25, \
-		"pixel_y" = 1, \
+		"pixel_x" = 25, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -5, \
 	)
@@ -356,8 +350,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 25, \
-		"pixel_y" = 1, \
+		"pixel_x" = 25, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -5, \
 	)
@@ -413,8 +406,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 31, \
-		"pixel_y" = 0, \
+		"pixel_x" = 31, "pixel_y" = 0, \
 		"inactive_when_suppressed" = TRUE, \
 		"add_pixel_x_sawn" = -5, \
 	)
@@ -454,10 +446,7 @@
 	rack_sound = '_horizon/sound/weapons/guns/shotgun/bolas_pump.ogg'
 
 	// Animations
-	client_recoil_animation_information = list(
-		"strength" = 1.5,
-		"duration" = 3.5,
-	)
+	client_recoil_animation_information = list("strength" = 1.5, "duration" = 3.5)
 
 /obj/item/gun/ballistic/shotgun/hd_gun/bolas/add_attachment_slots()
 	..()

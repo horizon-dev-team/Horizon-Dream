@@ -48,8 +48,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 1, \
+		"pixel_x" = 15, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
@@ -82,8 +81,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 2, \
+		"pixel_x" = 16, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE,
 	)
 	recoil_animation_information = list()
@@ -117,8 +115,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 2, \
+		"pixel_x" = 16, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE,
 	)
 	recoil_animation_information = list()
@@ -147,8 +144,7 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 1, \
+		"pixel_x" = 15, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
@@ -183,10 +179,7 @@
 	suppressed_sound = '_horizon/sound/weapons/guns/pistol/glock_suppressed.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 5, \
-	)
+	gunshot_animation_information = list("pixel_x" = 15, "pixel_y" = 5)
 	recoil_animation_information = list(
 		"recoil_angle_upper" = -20, \
 		"recoil_angle_lower" = -35, \
@@ -224,18 +217,11 @@
 
 	// Animations
 	gunshot_animation_information = list(
-		"pixel_x" = 11, \
-		"pixel_y" = 1, \
+		"pixel_x" = 11, "pixel_y" = 1, \
 		"inactive_when_suppressed" = TRUE, \
 	)
-	recoil_animation_information = list(
-		"recoil_angle_upper" = -10, \
-		"recoil_angle_lower" = -20, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 0.35,
-		"duration" = 2,
-	)
+	recoil_animation_information = list("recoil_angle_upper" = -10, "recoil_angle_lower" = -20)
+	client_recoil_animation_information = list("strength" = 0.35, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/pistol/hd_gun/ppk/add_attachment_slots()
 	..()
@@ -272,10 +258,7 @@
 	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/one_lockin.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 2, \
-	)
+	gunshot_animation_information = list("pixel_x" = 16, "pixel_y" = 2)
 	recoil_animation_information = list()
 
 /obj/item/gun/ballistic/automatic/pistol/hd_gun/aniquilador/add_attachment_slots()
@@ -310,10 +293,7 @@
 	bolt_drop_sound = '_horizon/sound/weapons/guns/pistol/john_lockin.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 2, \
-	)
+	gunshot_animation_information = list("pixel_x" = 16, "pixel_y" = 2)
 	recoil_animation_information = list()
 
 /obj/item/gun/ballistic/automatic/pistol/hd_gun/john/add_attachment_slots()
@@ -356,14 +336,8 @@
 	eject_empty_sound = '_horizon/sound/weapons/guns/pistol/pm9_magout.ogg'
 
 	// Animations
-	gunshot_animation_information = list(
-		"pixel_x" = 16, \
-		"pixel_y" = 2, \
-	)
-	client_recoil_animation_information = list(
-		"strength" = 1,
-		"duration" = 2,
-	)
+	gunshot_animation_information = list("pixel_x" = 16, "pixel_y" = 2)
+	client_recoil_animation_information = list("strength" = 1, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/pistol/hd_gun/pm9/add_attachment_slots()
 	..()

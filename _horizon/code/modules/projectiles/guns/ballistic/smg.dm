@@ -105,6 +105,7 @@
 	custom_price = 20000
 
 	// Icons
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "vityaz"
 	base_icon_state = "vityaz"
 	inhand_icon_state = "vityaz"
@@ -154,6 +155,7 @@
 	suppressor_x_offset = 6
 
 	// Icons
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "ump"
 	base_icon_state = "ump"
 	inhand_icon_state = "ump"
@@ -246,6 +248,7 @@
 	custom_price = 20000
 
 	// Icons
+	icon = '_horizon/icons/obj/items/guns/48x32.dmi'
 	icon_state = "uzi"
 	base_icon_state = "uzi"
 	inhand_icon_state = "uzi"

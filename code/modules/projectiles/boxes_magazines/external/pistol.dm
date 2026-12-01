@@ -44,11 +44,8 @@
 	max_ammo = 15
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 // [/HORIZON-EDIT]
-
-/obj/item/ammo_box/magazine/m9mm_aps/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[round(ammo_count(), 5)]"
 
 /obj/item/ammo_box/magazine/m9mm_aps/fire
 	name = "stechkin pistol magazine (9mm incendiary)"
@@ -99,23 +96,21 @@
 // M1911 (.45) //
 
 /obj/item/ammo_box/magazine/m45
-	// [HORIZON-EDIT] GunRework
+// [HORIZON-EDIT] GunRework
 	name = "pistol magazine (.45)"
 	desc = "A .45 handgun magazine, suitable for the M1911."
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "pistol45"
+	icon_state = "pistol45-8"
 	base_icon_state = "pistol45"
 	ammo_type = /obj/item/ammo_casing/c45
 	caliber = CALIBER_45
 	max_ammo = 8
-	multiple_sprites = AMMO_BOX_FULL_EMPTY
-	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 
 /obj/item/ammo_box/magazine/m45/update_icon_state()
 	. = ..()
 	icon_state = "[base_icon_state]-[min(round(ammo_count(), 2), 8)]"
-// [HORIZON-ADD] GunRework
+// [/HORIZON-EDIT]
 
 // Desert Eagle (.50 AE) //
 
@@ -156,7 +151,6 @@
 	max_ammo = 8
 	ammo_type = /obj/item/ammo_casing/c45
 	caliber = CALIBER_45
-	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 
 /obj/item/ammo_box/magazine/u45/update_icon_state()
@@ -166,27 +160,25 @@
 /obj/item/ammo_box/magazine/combatmaster9mm
 	name = "frag master magazine (9mm)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "combat"
+	icon_state = "combat-full"
 	base_icon_state = "combat"
 	ammo_type = /obj/item/ammo_casing/c9mm
 	caliber = CALIBER_9MM
 	max_ammo = 20
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
-
-/obj/item/ammo_box/magazine/combatmaster9mm/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/glock9mm
 	name = "Gosma-17 magazine (9mm)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "glock"
+	icon_state = "glock-full"
 	base_icon_state = "glock"
 	ammo_type = /obj/item/ammo_casing/c9mm
 	caliber = CALIBER_9MM
 	max_ammo = 17
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 
 /obj/item/ammo_box/magazine/glock9mm/update_icon_state()
@@ -196,7 +188,7 @@
 /obj/item/ammo_box/magazine/ppk22lr
 	name = "walter bombeiro magazine (.22lr)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "ppk22lr"
+	icon_state = "ppk22lr-9"
 	base_icon_state = "ppk22lr"
 	ammo_type = /obj/item/ammo_casing/c22lr
 	caliber = CALIBER_22LR
@@ -211,45 +203,37 @@
 /obj/item/ammo_box/magazine/aniquilador
 	name = "Anaquilador Magazine (.50 LE)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "one"
+	icon_state = "one-full"
 	base_icon_state = "one"
 	ammo_type = /obj/item/ammo_casing/aniquilador
 	caliber = CALIBER_ANIQUILADOR
 	max_ammo = 10
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 
-/obj/item/ammo_box/magazine/aniquilador/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/john
 	name = "John Magazine (.50 AE)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "glockl"
+	icon_state = "glockl-full"
 	base_icon_state = "glockl"
 	ammo_type = /obj/item/ammo_casing/a50ae
 	caliber = CALIBER_50
 	max_ammo = 8
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
-
-/obj/item/ammo_box/magazine/john/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/pm9
 	name = "PM9 Magazine"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "pm9"
+	icon_state = "pm9-full"
 	base_icon_state = "pm9"
 	ammo_type = /obj/item/ammo_casing/c9mm
 	caliber = CALIBER_9MM
 	max_ammo = 10
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
-
-/obj/item/ammo_box/magazine/pm9/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 // [/HORIZON-ADD]

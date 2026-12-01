@@ -93,28 +93,26 @@
 /obj/item/ammo_box/magazine/a556winter
 	name = "Inverno Genocídio universal magazine (5.56)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "inverno"
+	icon_state = "inverno-full"
 	base_icon_state = "inverno"
 	ammo_type = /obj/item/ammo_casing/a556
 	caliber = CALIBER_A556
 	max_ammo = 35
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 	pickup_sound = '_horizon/sound/weapons/plastic_pickup.ogg'
-
-/obj/item/ammo_box/magazine/a556winter/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/a556g36
 	name = "Perdedor magazine (5.56)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "g36"
+	icon_state = "g36-30"
 	base_icon_state = "g36"
 	ammo_type = /obj/item/ammo_casing/a556
 	caliber = CALIBER_A556
 	max_ammo = 30
 	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 	pickup_sound = '_horizon/sound/weapons/plastic_pickup.ogg'
 
@@ -125,84 +123,69 @@
 /obj/item/ammo_box/magazine/a545
 	name = "Abyss-Platform universal magazine (5.45x39)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "abrifle"
+	icon_state = "abrifle-full"
 	base_icon_state = "abrifle"
 	ammo_type = /obj/item/ammo_casing/a545
 	caliber = CALIBER_545
 	max_ammo = 30
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 	pickup_sound = '_horizon/sound/weapons/plastic_pickup.ogg'
-
-/obj/item/ammo_box/magazine/a545/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/a49234g11
 	name = "Unwieldly O Guloseim magazine (4.92x34mm)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "grifle"
+	icon_state = "grifle-full"
 	base_icon_state = "grifle"
 	ammo_type = /obj/item/ammo_casing/a49234g11
 	caliber = CALIBER_UNCONVENTIONAL
 	max_ammo = 55
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
-
-/obj/item/ammo_box/magazine/a49234g11/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 
 /obj/item/ammo_box/magazine/a556steyr
 	name = "Advanced Combat Rifle annular-primed flechette magazine (5.56×45mm)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "urifle"
+	icon_state = "urifle-full"
 	base_icon_state = "urifle"
 	ammo_type = /obj/item/ammo_casing/a556steyr
 	caliber = CALIBER_FLECHETTE
 	max_ammo = 24
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 	pickup_sound = '_horizon/sound/weapons/plastic_pickup.ogg'
-
-/obj/item/ammo_box/magazine/a556steyr/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
 
 /obj/item/ammo_box/magazine/a762svd
 	name = "Lampiao marksman rifle magazine (7.62x54R)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "svd"
+	icon_state = "svd-full"
 	base_icon_state = "svd"
 	ammo_type = /obj/item/ammo_casing/a762svd
 	caliber = CALIBER_54R
 	max_ammo = 15
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
-
-/obj/item/ammo_box/magazine/a762svd/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 
 /* [DISABLED] no gun uses the 7.62x51 / Arma marksman rifle set yet; re-enable together with the gun.
 /obj/item/ammo_box/magazine/a762g3
 	name = "Arma marksman rifle magazine (7.62x51)"
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "g3"
+	icon_state = "g3-full"
 	base_icon_state = "g3"
 	ammo_type = /obj/item/ammo_casing/a762x51
 	caliber = CALIBER_51
 	max_ammo = 20
-	multiple_sprites = AMMO_BOX_ONE_SPRITE
-
-/obj/item/ammo_box/magazine/a762g3/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
+	multiple_sprites = AMMO_BOX_FULL_EMPTY
+	multiple_sprite_use_base = TRUE
 */
 
 /obj/item/ammo_box/magazine/ferromagnetic_lance
 	name = "ferromagnetic lance magazine"
 	desc = "A magazine for the railgun. Holds five ferromagnetic lances."
 	icon = '_horizon/icons/obj/items/ammo/rifle.dmi'
-	icon_state = "railgun"
+	icon_state = "railgun-full"
 	base_icon_state = "railgun"
 	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance
 	caliber = CALIBER_FERRO_LANCE

@@ -412,7 +412,7 @@
 		return BULLET_ACT_HIT
 
 	if(!do_not_log)
-		living_target.log_message("has been shot by [firer] with [src][reagent_note ? " containing [reagent_note]" : null]", LOG_ATTACK, color="orange")
+		SSprojectiles.queue_log(living_target, "has been shot by [firer] with [src][reagent_note ? " containing [reagent_note]" : null]", LOG_ATTACK, "orange")
 	return BULLET_ACT_HIT
 
 /obj/projectile/proc/vol_by_damage()

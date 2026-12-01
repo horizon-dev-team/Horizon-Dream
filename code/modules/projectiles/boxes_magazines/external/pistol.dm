@@ -35,7 +35,7 @@
 	name = "69R pistol magazine (9mm)"
 	desc = "A 9mm handgun magazine, suitable for the Stechkin APS machine pistol."
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'
-	icon_state = "beretta9mm" // ("9mmaps-15")
+	icon_state = "beretta9mm-full" // ("9mmaps-15")
 	base_icon_state = "beretta9mm" // ("9mmaps")
 	ammo_band_icon = "+9mmapsab"
 	ammo_band_color = null

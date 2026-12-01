@@ -653,13 +653,6 @@
 	exposure_based = TRUE
 	wall_icon_state = "mountainrock"
 
-/turf/closed/mineral/random/snow/change_ore(ore_type, random = TRUE)
-	. = ..()
-	if(mineral_type)
-		icon = 'icons/turf/walls/icerock_wall.dmi'
-		icon_state = "icerock_wall-0"
-		base_icon_state = "icerock_wall"
-
 /turf/closed/mineral/random/snow/mineral_chances()
 	return list(
 		/obj/item/stack/ore/bluespace_crystal = 1,

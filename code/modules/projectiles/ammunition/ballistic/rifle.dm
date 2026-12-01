@@ -32,8 +32,10 @@
 	name = ".223 bullet casing"
 	desc = "A .223 bullet casing."
 	icon_state = "223-casing"
+	// [HORIZON-ADD] GunRework
 	world_icon_state = "sl-casing"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a223
+	// [/HORIZON-ADD]
 	caliber = CALIBER_A223
 	projectile_type = /obj/projectile/bullet/a223
 
@@ -251,7 +253,7 @@
 	desc = "A 5.45x39 bullet casing."
 	icon_state = "c545"
 	base_icon_state = "c545"
-	world_icon_state = "sl-casing"
+	world_icon_state = "al-casing"
 	caliber = CALIBER_545
 	projectile_type = /obj/projectile/bullet/a545
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a545
@@ -259,7 +261,7 @@
 /obj/item/ammo_casing/a545/ap
 	name = "5.45x39 black-tip bullet casing"
 	desc = "A 5.45x39 cartridge with a green and black tip."
-	world_icon_state = "sl-casing-ap"
+	world_icon_state = "al-casing-ap"
 	projectile_type = /obj/projectile/bullet/a545/ap
 
 /obj/item/ammo_casing/a49234g11
@@ -283,7 +285,7 @@
 	desc = "A dart-shaped flechette."
 	icon_state = "flechette"
 	base_icon_state = "flechette"
-	world_icon_state = "flechette"
+	world_icon_state = "al-casing"
 	caliber = CALIBER_FLECHETTE
 	projectile_type = /obj/projectile/bullet/a556steyr
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/a556steyr

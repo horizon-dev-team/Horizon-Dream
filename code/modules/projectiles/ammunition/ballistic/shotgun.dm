@@ -177,7 +177,7 @@
 	desc = "A shotgun casing filled with... something. used to incapacitate targets."
 	icon_state = "12g-taser"
 	base_icon_state = "12g-taser"
-	world_icon_state = "12g-stun"
+	world_icon_state = "12g-taser"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/incapacitate
 	projectile_type = /obj/projectile/bullet/pellet/shotgun_incapacitate
 	pellets = 12//double the pellets, but half the stun power of each, which makes this best for just dumping right in someone's face.
@@ -205,7 +205,7 @@
 		Looks like a donk-pocket! Tastes like death!"
 	icon_state = "flechette-donk"
 	base_icon_state = "flechette-donk"
-	world_icon_state = "12g-stun"
+	world_icon_state = "flechette-donk"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/donk
 	projectile_type = /obj/projectile/bullet/pellet/flechette/donk
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3, /datum/material/plastic = SMALL_MATERIAL_AMOUNT * 2)

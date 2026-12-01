@@ -109,7 +109,7 @@
 	desc = "A .50 LE bullet casing."
 	icon_state = "c45"
 	base_icon_state = "c45"
-	world_icon_state = "sb-casing"
+	world_icon_state = "al-casing"
 	caliber = CALIBER_ANIQUILADOR
 	projectile_type = /obj/projectile/bullet/anaquilador
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/aniquilador

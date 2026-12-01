@@ -1,3 +1,6 @@
+/// How long taking an attachment off a gun takes.
+#define ATTACHMENT_DETACH_TIME (2 SECONDS)
+
 /**
  * Mount side of the gun attachment system. Lives on a gun and owns the attachments
  * installed on it: slot room, mutual exclusion, installing and removing, overlays,
@@ -457,3 +460,5 @@
 			overlay_matrix.Translate(offset["x"] - attachment.overlay_shift_x, offset["y"] - attachment.overlay_shift_y)
 			overlay.transform = overlay_matrix
 		new_overlays += overlay
+
+#undef ATTACHMENT_DETACH_TIME

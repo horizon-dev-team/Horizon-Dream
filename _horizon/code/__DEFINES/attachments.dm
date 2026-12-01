@@ -22,3 +22,18 @@
 #define ATTACH_TOGGLE (1<<2)
 /// Draws no overlay on the gun.
 #define ATTACH_NO_SPRITE (1<<3)
+
+/// on_try_fire(): return TRUE to cancel the shot.
+#define ATTACH_HOOK_FIRE (1<<0)
+/// on_wield(): return TRUE to block wielding.
+#define ATTACH_HOOK_WIELD (1<<1)
+/// on_unwield()
+#define ATTACH_HOOK_UNWIELD (1<<2)
+/// on_pre_attack_secondary(): return TRUE to cancel the attack chain.
+#define ATTACH_HOOK_PRE_ATTACK_SECONDARY (1<<3)
+/// on_attack_hand_secondary(): return TRUE to cancel the attack chain.
+#define ATTACH_HOOK_ATTACK_HAND_SECONDARY (1<<4)
+/// on_attackby_secondary(): return TRUE to cancel the attack chain.
+#define ATTACH_HOOK_ATTACKBY_SECONDARY (1<<5)
+/// on_ctrl_click(): return TRUE if the click was handled.
+#define ATTACH_HOOK_CTRL_CLICK (1<<6)

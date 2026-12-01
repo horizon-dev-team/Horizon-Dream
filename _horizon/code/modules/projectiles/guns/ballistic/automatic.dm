@@ -353,7 +353,7 @@
 	icon = '_horizon/icons/obj/items/guns/64x32.dmi'
 	icon_state = "g36"
 	base_icon_state = "g36"
-	inhand_icon_state = "g36"
+	inhand_icon_state = "g3"
 	worn_icon_state = "g36"
 
 	// Sound

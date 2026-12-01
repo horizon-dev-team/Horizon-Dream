@@ -262,15 +262,12 @@
 	icon_state = "b93r"
 	base_icon_state = "b93r"
 	gunshot_animation_information = list(
-		"pixel_x" = 15, \
-		"pixel_y" = 2, \
+		"pixel_x" = 15, "pixel_y" = 2, \
 		"inactive_when_suppressed" = TRUE, \
 	)
 	recoil_animation_information = list(
-		"recoil_angle_upper" = -15, \
-		"recoil_angle_lower" = -30, \
-		"recoil_burst_speed" = 0.5, \
-		"return_burst_speed" = 0.5, \
+		"recoil_angle_upper" = -15, "recoil_angle_lower" = -30, \
+		"recoil_burst_speed" = 0.5, "return_burst_speed" = 0.5, \
 	)
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/m9mm_aps

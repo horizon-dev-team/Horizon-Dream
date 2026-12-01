@@ -8,7 +8,6 @@
 	bolt_type = BOLT_TYPE_STANDARD
 	show_bolt_icon = FALSE
 	cartridge_wording = "lance"
-	empty_alarm = TRUE
 	burst_size = 1
 	burst_fire_selection = FALSE
 	actions_types = list()
@@ -36,8 +35,9 @@
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 
 	// Sound
-	fire_sound = '_horizon/sound/weapons/guns/energy/railgun.ogg'
+	empty_alarm = TRUE
 	vary_fire_sound = FALSE
+	fire_sound = '_horizon/sound/weapons/guns/rifle/railgun.ogg'
 	equip_sound = '_horizon/sound/weapons/guns/weap_away.ogg'
 	drop_sound = '_horizon/sound/weapons/guns/drop_heavygun.ogg'
 

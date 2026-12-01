@@ -60,6 +60,8 @@
 
 // DOUBLE BARRELED SHOTGUN
 /obj/item/gun/ballistic/shotgun/doublebarrel/hd_gun
+	abstract_type = /obj/item/gun/ballistic/shotgun/doublebarrel/hd_gun
+
 	// Stats
 	pb_knockback = 0
 	empty_icon_state = FALSE
@@ -74,7 +76,13 @@
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 
 	// Icons
-	worn_icon_state = "shotgun"
+	icon_state = "bobox"
+	base_icon_state = "bobox"
+	inhand_icon_state = "bobox"
+	worn_icon_state = "bobox"
+	icon = '_horizon/icons/obj/items/guns/shotgun.dmi'
+	lefthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_lefthand.dmi'
+	righthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_righthand.dmi'
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
 
 	// Sound
@@ -112,15 +120,6 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/bobox
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/bobox
 	slot_flags = ITEM_SLOT_BELT
-
-	// Icons
-	icon_state = "bobox"
-	base_icon_state = "bobox"
-	inhand_icon_state = "bobox"
-	worn_icon_state = "bobox"
-	icon = '_horizon/icons/obj/items/guns/shotgun.dmi'
-	lefthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_lefthand.dmi'
-	righthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_righthand.dmi'
 
 	// Sound
 	rack_sound = '_horizon/sound/weapons/guns/revolver/hammer.ogg'
@@ -199,9 +198,19 @@
 /obj/item/gun/ballistic/shotgun/automatic/hd_gun
 	abstract_type = /obj/item/gun/ballistic/shotgun/automatic/hd_gun
 
+	// Stats
 	bolt_type = BOLT_TYPE_LOCKING
+	inhand_x_dimension = 32
+	inhand_y_dimension = 32
+	wielded_inhand_state = TRUE
+
+	// Icons
 	worn_icon_state = "shotgun"
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
+	lefthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_lefthand.dmi'
+	righthand_file = '_horizon/icons/obj/items/guns/inhands/shotgun_righthand.dmi'
+
+	// Sound
 	lock_back_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lock_back.ogg'
 	bolt_drop_sound = '_horizon/sound/weapons/guns/shotgun/semigun_lockin.ogg'
 
@@ -259,6 +268,7 @@
 	icon = '_horizon/icons/obj/items/guns/40x32.dmi'
 	icon_state = "b2000"
 	base_icon_state = "b2000"
+	inhand_icon_state = "b2000"
 
 	// Sound
 	rack_sound = '_horizon/sound/weapons/guns/shotgun/semigun_cycle.ogg'

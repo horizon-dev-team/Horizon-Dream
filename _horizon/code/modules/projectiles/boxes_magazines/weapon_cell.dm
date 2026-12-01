@@ -3,8 +3,6 @@
 	desc = "Магазин к энергооружию."
 	icon = '_horizon/icons/obj/items/ammo/weapon_cells.dmi'
 	icon_state = "egun_accumulator"
-	worn_icon_state = null
-	slot_flags = ITEM_SLOT_BELT
 	pickup_sound = 'sound/items/handling/gun/ballistics/magazine/magazine_pickup1.ogg'
 	drop_sound = 'sound/items/handling/gun/ballistics/magazine/magazine_drop1.ogg'
 	charge_light_type = null

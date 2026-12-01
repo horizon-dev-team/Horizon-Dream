@@ -59,7 +59,7 @@
 	name = "shadow"
 	icon_state = "shadow"
 	anchored = TRUE
-	plane = WALL_PLANE
+	plane = GAME_PLANE
 	layer = BELOW_CLOSED_TURF_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	vis_flags = VIS_INHERIT_DIR

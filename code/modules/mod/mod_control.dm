@@ -526,7 +526,7 @@
 	SEND_SIGNAL(src, COMSIG_MOD_WEARER_UNSET, wearer)
 	var/atom/movable/screen/spacesuit/spacesuit_hud = wearer.hud_used?.screen_objects[HUD_MOB_SPACESUIT]
 	if (spacesuit_hud)
-		spacesuit_hud.update_spacesuit_hud_icon()
+		spacesuit_hud.update_spacesuit_hud_icon(SPACESUIT_NO_ICON) // [HORIZON-EDIT] WIDE_HUD
 	wearer = null
 
 /obj/item/mod/control/proc/get_sealed_slots(list/parts)

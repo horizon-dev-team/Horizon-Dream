@@ -190,6 +190,7 @@
 	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance
 	caliber = CALIBER_FERRO_LANCE
 	max_ammo = 5
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 8, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT * 6) // [HORIZON-EDIT] casings total iron 5 sheets + titanium 2.5 sheets
 	multiple_sprites = AMMO_BOX_FULL_EMPTY
 	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'

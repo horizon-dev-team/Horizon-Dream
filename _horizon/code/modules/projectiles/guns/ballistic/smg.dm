@@ -1,4 +1,6 @@
 /obj/item/gun/ballistic/automatic/hd_gun/smg
+	abstract_type = /obj/item/gun/ballistic/automatic/hd_gun/smg
+
 	// Stats
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	suppressed = SUPPRESSED_NONE
@@ -6,6 +8,9 @@
 	w_class = WEIGHT_CLASS_BULKY
 
 	// Icons
+	icon_state = "vector"
+	base_icon_state = "vector"
+	inhand_icon_state = "uzi"
 	icon = '_horizon/icons/obj/items/guns/smg.dmi'
 	lefthand_file = '_horizon/icons/obj/items/guns/inhands/smg_lefthand.dmi'
 	righthand_file = '_horizon/icons/obj/items/guns/inhands/smg_righthand.dmi'
@@ -29,9 +34,9 @@
 	custom_price = 4000
 
 	// Icons
-	icon = '_horizon/icons/obj/items/guns/40x32.dmi'
 	icon_state = "ppsh"
 	base_icon_state = "ppsh"
+	icon = '_horizon/icons/obj/items/guns/40x32.dmi'
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/ppsh/add_attachment_slots()
 	..()

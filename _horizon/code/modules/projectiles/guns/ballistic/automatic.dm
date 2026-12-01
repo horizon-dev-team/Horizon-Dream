@@ -1,4 +1,6 @@
 /obj/item/gun/ballistic/automatic/hd_gun
+	abstract_type = /obj/item/gun/ballistic/automatic/hd_gun
+
 	// Icons
 	icon_state = "generic"
 	base_icon_state = "generic"
@@ -16,6 +18,8 @@
 	client_recoil_animation_information = list("strength" = 0.35, "duration" = 2)
 
 /obj/item/gun/ballistic/automatic/hd_gun/rifle
+	abstract_type = /obj/item/gun/ballistic/automatic/hd_gun/rifle
+
 	// Stats
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	rack_sound_vary = FALSE

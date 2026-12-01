@@ -357,7 +357,7 @@
 		if(0.2 to 0.4)
 			capacity_number = 20
 	if(capacity_number)
-		. += "[icon_state]_mag_[capacity_number]"
+		. += "[initial(icon_state)]_mag_[capacity_number]"
 // [/HORIZON-EDIT]
 
 /obj/item/gun/ballistic/ui_action_click(mob/user, actiontype)

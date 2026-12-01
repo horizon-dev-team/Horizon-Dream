@@ -153,6 +153,7 @@
 
 	// Stats
 	empty_icon_state = TRUE
+	show_bolt_icon = FALSE
 
 	// Icons
 	icon_state = "huntingshot"
@@ -196,6 +197,8 @@
 	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 39, 16)
 
 /obj/item/gun/ballistic/shotgun/automatic/hd_gun
+	abstract_type = /obj/item/gun/ballistic/shotgun/automatic/hd_gun
+
 	bolt_type = BOLT_TYPE_LOCKING
 	worn_icon_state = "shotgun"
 	worn_icon = '_horizon/icons/obj/items/guns/worn/back.dmi'
@@ -377,7 +380,7 @@
 	empty_icon_state = TRUE
 	bolt_type = BOLT_TYPE_STANDARD
 	special_mags = FALSE
-	mag_display_ammo = TRUE
+	mag_display_ammo = FALSE
 	semi_auto = TRUE
 	internal_magazine = FALSE
 	casing_ejector = TRUE

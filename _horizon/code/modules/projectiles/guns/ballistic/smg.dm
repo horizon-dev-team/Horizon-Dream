@@ -214,7 +214,7 @@
 
 	// Icons
 	icon_state = "hksmg"
-	base_icon_state = "hksmgs"
+	base_icon_state = "hksmg"
 	inhand_icon_state = "hksmgs"
 	worn_icon_state = "hksmgs"
 
@@ -227,7 +227,7 @@
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/solitario/suppressed/add_attachment_slots()
 	..()
-	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 46, 16)
+	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 27, 16)
 
 /obj/item/gun/ballistic/automatic/hd_gun/smg/solitario/suppressed/no_mag
 	spawnwithmagazine = FALSE

@@ -192,12 +192,6 @@
 		reagents.handle_reactions()
 
 // [HORIZON-ADD] GunRework
-/obj/projectile/bullet/a357
-	name = ".357 magnum bullet"
-	damage = 48
-	wound_bonus = 0
-	wound_falloff_tile = -2
-
 /obj/projectile/bullet/a500
 	name = ".500 magnum bullet"
 	damage = 60

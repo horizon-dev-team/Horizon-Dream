@@ -39,13 +39,13 @@
 
 /obj/item/ammo_box/magazine/internal/cylinder/gado
 	name = "gado cylinder"
-	ammo_type = /obj/item/ammo_casing/a357
+	ammo_type = /obj/item/ammo_casing/c357
 	caliber = CALIBER_357
 	max_ammo = 8
 
 /obj/item/ammo_box/magazine/internal/cylinder/rhino
 	name = "rhino cylinder"
-	ammo_type = /obj/item/ammo_casing/a357
+	ammo_type = /obj/item/ammo_casing/c357
 	caliber = CALIBER_357
 	max_ammo = 6
 

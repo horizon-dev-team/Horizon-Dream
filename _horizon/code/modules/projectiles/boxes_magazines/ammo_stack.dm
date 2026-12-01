@@ -155,17 +155,6 @@
 /obj/item/ammo_box/magazine/ammo_stack/c357/loaded
 	start_empty = FALSE
 
-/obj/item/ammo_box/magazine/ammo_stack/a357
-	name = ".357 magnum rounds"
-	icon_state = "c357-1"
-	base_icon_state = "c357"
-	world_icon_state = "sb-casing"
-	caliber = CALIBER_357
-	ammo_type = /obj/item/ammo_casing/a357
-
-/obj/item/ammo_box/magazine/ammo_stack/a357/loaded
-	start_empty = FALSE
-
 /obj/item/ammo_box/magazine/ammo_stack/a500
 	name = ".500 magnum rounds"
 	icon_state = "c44-1"
@@ -376,7 +365,7 @@
 	desc = "A stack of 12 gauge flechette shells."
 	icon_state = "flechette-donk-1"
 	base_icon_state = "flechette-donk"
-	world_icon_state = "12g-stun"
+	world_icon_state = "flechette-donk"
 	ammo_type = /obj/item/ammo_casing/shotgun/flechette/donk
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/donk/loaded
@@ -439,8 +428,8 @@
 	icon_state = "lance-1"
 	base_icon_state = "lance"
 	world_icon_state = "lance"
-	caliber = CALIBER_FERRO_LANCE
 	max_ammo = 10
+	caliber = CALIBER_FERRO_LANCE
 	ammo_type = /obj/item/ammo_casing/ferromagnetic_lance
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/slug
@@ -559,7 +548,7 @@
 	name = "12g technological shells"
 	icon_state = "12g-craft-1"
 	base_icon_state = "12g-craft"
-	world_icon_state = "techshell"
+	world_icon_state = "12g-craft"
 	ammo_type = /obj/item/ammo_casing/shotgun/techshell
 
 /obj/item/ammo_box/magazine/ammo_stack/shotgun/techshell/loaded

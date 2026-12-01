@@ -25,7 +25,7 @@
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
 	icon_state = "c45"
 	base_icon_state = "c45"
-	world_icon_state = "sb-casing"
+	world_icon_state = "sm-casing"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c45
 	// [/HORIZON-ADD]
 	caliber = CALIBER_45

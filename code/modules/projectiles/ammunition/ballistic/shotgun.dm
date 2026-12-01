@@ -1,15 +1,13 @@
 // Shotgun
-
+// [HORIZON-EDIT] GunRework
 /obj/item/ammo_casing/shotgun
 	name = "shotgun slug"
 	desc = "A 12 gauge lead slug."
-	// [HORIZON-ADD] GunRework
 	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
 	icon_state = "12g-slug"
 	base_icon_state = "12g-slug"
 	world_icon_state = "12g-slug"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/slug
-	// [/HORIZON-ADD]
 	worn_icon_state = "shell"
 	caliber = CALIBER_SHOTGUN
 	custom_materials = list(/datum/material/iron=SHEET_MATERIAL_AMOUNT*2)
@@ -255,7 +253,6 @@
 	icon_state = "techshell"
 	base_icon_state = "techshell"
 	world_icon_state = "techshell"
-	world_icon_state_has_empty = FALSE
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/techshell
 	projectile_type = null
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT * 3, /datum/material/glass = SMALL_MATERIAL_AMOUNT * 2)
@@ -318,8 +315,9 @@
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/shotgun/breacher
 	projectile_type = /obj/projectile/bullet/shotgun_breaching
 	custom_materials = list(/datum/material/iron=SHEET_MATERIAL_AMOUNT*2)
+// [/HORIZON-EDIT]
 
-// [HORIZON-EDIT] GunRework
+// [HORIZON-ADD] GunRework
 // 4 gauge KS-23 shells (Destruidor de Bolas)
 /obj/item/ammo_casing/shotgun/bolas
 	name =  "Consumidor de Buceta 4 guage slug"
@@ -343,4 +341,4 @@
 	caliber = CALIBER_KS23
 	pellets = 10
 	variance = 10
-// [/HORIZON-EDIT]
+// [/HORIZON-ADD]

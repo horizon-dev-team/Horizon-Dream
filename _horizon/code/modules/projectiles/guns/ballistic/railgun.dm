@@ -4,7 +4,7 @@
 
 	// Stats
 	accepted_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance
-	spawn_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance/loaded
+	spawn_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance
 	bolt_type = BOLT_TYPE_STANDARD
 	show_bolt_icon = FALSE
 	cartridge_wording = "lance"

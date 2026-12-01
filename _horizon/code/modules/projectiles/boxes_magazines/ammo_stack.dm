@@ -148,7 +148,7 @@
 	name = ".357 rounds"
 	icon_state = "c357-1"
 	base_icon_state = "c357"
-	world_icon_state = "sb-casing"
+	world_icon_state = "s-casing-black"
 	caliber = CALIBER_357_38
 	ammo_type = /obj/item/ammo_casing/c357
 
@@ -159,7 +159,7 @@
 	name = ".500 magnum rounds"
 	icon_state = "c44-1"
 	base_icon_state = "c44"
-	world_icon_state = "sb-casing"
+	world_icon_state = "am-casing"
 	caliber = CALIBER_500
 	ammo_type = /obj/item/ammo_casing/a500
 
@@ -203,7 +203,7 @@
 	name = "45 rounds"
 	icon_state = "c45-1"
 	base_icon_state = "c45"
-	world_icon_state = "sb-casing"
+	world_icon_state = "sm-casing"
 	caliber = CALIBER_45
 	ammo_type = /obj/item/ammo_casing/c45
 
@@ -226,7 +226,7 @@
 	name = "50 LE rounds"
 	icon_state = "c45-1"
 	base_icon_state = "c45"
-	world_icon_state = "sb-casing"
+	world_icon_state = "al-casing"
 	caliber = CALIBER_ANIQUILADOR
 	ammo_type = /obj/item/ammo_casing/aniquilador
 

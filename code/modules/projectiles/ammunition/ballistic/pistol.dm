@@ -111,7 +111,7 @@
 	base_icon_state = "c45"
 	world_icon_state = "al-casing"
 	caliber = CALIBER_ANIQUILADOR
-	projectile_type = /obj/projectile/bullet/anaquilador
+	projectile_type = /obj/projectile/bullet/aniquilador
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/aniquilador
 
 /obj/item/ammo_casing/c380

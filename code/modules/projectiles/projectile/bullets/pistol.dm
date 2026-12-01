@@ -81,8 +81,8 @@
 	damage = 20
 	wound_bonus = 5
 
-/obj/projectile/bullet/anaquilador
-	icon_state = "lebullet"
+/obj/projectile/bullet/aniquilador
+	name = ".50 LE bullet"
 	damage = 60
 	wound_bonus = 25
 

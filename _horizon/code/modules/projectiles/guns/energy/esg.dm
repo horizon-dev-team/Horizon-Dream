@@ -45,7 +45,6 @@
 	safety_off_sound = '_horizon/sound/weapons/guns/energy/siren_safetyoff.ogg'
 	safety_on_sound = '_horizon/sound/weapons/guns/energy/siren_safetyon.ogg'
 	drop_sound = '_horizon/sound/weapons/guns/drop_lightgun.ogg'
-	dry_fire_sound = '_horizon/sound/weapons/guns/energy/esg_alarm.ogg'
 	vary_fire_sound = FALSE
 
 	// Animations

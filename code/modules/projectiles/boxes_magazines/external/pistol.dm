@@ -181,10 +181,6 @@
 	multiple_sprite_use_base = TRUE
 	drop_sound = '_horizon/sound/weapons/plastic_drop.ogg'
 
-/obj/item/ammo_box/magazine/glock9mm/update_icon_state()
-	. = ..()
-	icon_state = "[base_icon_state]-[ammo_count() ? max_ammo : 0]"
-
 /obj/item/ammo_box/magazine/ppk22lr
 	name = "walter bombeiro magazine (.22lr)"
 	icon = '_horizon/icons/obj/items/ammo/pistol.dmi'

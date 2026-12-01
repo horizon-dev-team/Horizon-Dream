@@ -51,6 +51,7 @@
 	accepted_magazine_type = /obj/item/ammo_box/magazine/hksmg22lr
 	weapon_weight = WEAPON_LIGHT
 	bolt_type = BOLT_TYPE_LOCKING
+	show_bolt_icon = FALSE
 	slot_flags = ITEM_SLOT_BELT
 	force = 10
 	recoil = 0.2

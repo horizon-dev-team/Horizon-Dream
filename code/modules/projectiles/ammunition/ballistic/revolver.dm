@@ -3,6 +3,9 @@
 /obj/item/ammo_casing/c357
 	name = ".357 bullet casing"
 	desc = "A .357 bullet casing."
+	icon = '_horizon/icons/obj/items/ammo/casings.dmi'
+	icon_state = "c357"
+	base_icon_state = "c357"
 	world_icon_state = "s-casing-black"
 	world_icon_state_empty = "s-casing-empty"
 	stack_type = /obj/item/ammo_box/magazine/ammo_stack/c357

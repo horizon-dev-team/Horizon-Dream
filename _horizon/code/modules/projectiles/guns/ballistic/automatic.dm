@@ -287,11 +287,12 @@
 // 7.62x54R Lampiao sniper-rifle
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/svd
 	name = "\proper Judgement semi-automatic designated marksman rifle"
-	desc = "A Judgement sniper-rifle firing in 7.62x54R, the design allows for comfortable medium and long range combat, and unconventional, but effective CQC against armored targets. \
-	Has a dovetail mount for a PSO-1M2-1 4x24 scope and a threaded barrel for a sound-suppressor. "
+	desc = "A Judgement sniper-rifle firing in 7.62x54R, designed for comfortable medium and long range combat, and unconventional but effective CQC against armored targets. \
+	Fitted with a PSO-1M2-1 4x24 scope and a threaded barrel for a sound suppressor."
 
 	// Stats
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a762svd
+	default_attachments = list(/obj/item/attachment/scope/pso)
 	actions_types = null
 	force = 13
 	burst_size = 1
@@ -331,6 +332,7 @@
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/svd/add_attachment_slots()
 	..()
 	set_attachment_slot(ATTACHMENT_SLOT_MUZZLE, 59, 14)
+	set_attachment_slot(ATTACHMENT_SLOT_SCOPE, 29, 35)
 
 //G36
 /obj/item/gun/ballistic/automatic/hd_gun/rifle/g36

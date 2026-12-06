@@ -235,7 +235,7 @@
 	wound_falloff_tile = -2
 
 /obj/projectile/bullet/a556
-	damage = 50
+	damage = 33
 	wound_falloff_tile = -1
 
 /obj/projectile/bullet/a545

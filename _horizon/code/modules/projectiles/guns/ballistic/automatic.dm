@@ -340,7 +340,7 @@
 	// Stats
 	accepted_magazine_type = /obj/item/ammo_box/magazine/a556g36
 	force = 18
-	fire_delay = 1.5
+	fire_delay = 2
 	burst_size = 3
 	can_suppress = TRUE
 	mag_display_ammo = TRUE

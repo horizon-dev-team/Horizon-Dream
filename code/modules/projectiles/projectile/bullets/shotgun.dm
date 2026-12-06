@@ -1,7 +1,7 @@
 /obj/projectile/bullet/shotgun_slug
 	name = "12g slug" // [HORIZON-EDIT] GunRework
 	icon_state = "bullet_tracer"
-	damage = 25
+	damage = 48 // (before 48)
 	armour_penetration = 30
 	sharpness = SHARP_POINTY
 	wound_bonus = 0
@@ -9,7 +9,7 @@
 
 /obj/projectile/bullet/shotgun_slug/milspec
 	name = "12g shotgun milspec slug"
-	damage = 50
+	damage = 55 // (before 50)
 
 /obj/projectile/bullet/shotgun_slug/executioner
 	name = "executioner slug" // admin only, can dismember limbs
@@ -97,7 +97,7 @@
 
 /obj/projectile/bullet/pellet/shotgun_buckshot
 	name = "buckshot pellet"
-	damage = 5
+	damage = 9 // (before 5)
 	wound_bonus = 5
 	exposed_wound_bonus = 5
 	speed = 2.1 // [HORIZON-EDIT] GunRework
@@ -116,7 +116,7 @@
 
 /obj/projectile/bullet/pellet/shotgun_buckshot/milspec
 	name = "milspec buckshot pellet"
-	damage = 7.5
+	damage = 12.5 // (before 7.5)
 
 /obj/projectile/bullet/pellet/shotgun_buckshot/milspec/flak
 	name = "titanium ball bearing"
@@ -129,7 +129,7 @@
 	name = "rubber shot pellet"
 	icon_state = "pellet"
 	damage = 3
-	stamina = 10
+	stamina = 15 // (before 10)
 	sharpness = NONE
 	embed_type = null
 	speed = 1.8

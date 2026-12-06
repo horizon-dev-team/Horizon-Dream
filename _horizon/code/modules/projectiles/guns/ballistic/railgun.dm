@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/automatic/hd_gun/railgun
 	name = "\improper \"Lance\" railgun"
-	desc = "A heavy rail accelerator that throws ferromagnetic rods at ruinous speed. Every shot drains its power cell, so it holds three rods' worth of charge at most. Alt-click to take the cell out."
+	desc = "A heavy rail accelerator that throws ferromagnetic rods at ruinous speed. Every shot drains its power cell, so it holds five lances' worth of charge at most. Alt-click to take the cell out."
 
 	// Stats
 	accepted_magazine_type = /obj/item/ammo_box/magazine/ferromagnetic_lance

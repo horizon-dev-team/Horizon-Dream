@@ -235,16 +235,18 @@
 	wound_falloff_tile = -2
 
 /obj/projectile/bullet/a556
-	damage = 33
+	damage = 32
+	armour_penetration = 5
 	wound_falloff_tile = -1
 
 /obj/projectile/bullet/a545
-	damage = 55
+	damage = 36
+	armour_penetration = 5
 	wound_falloff_tile = -1
 	wound_bonus = 0
 
 /obj/projectile/bullet/a545/ap
-	damage = 51
+	damage = 30
 	armour_penetration = 30
 
 /obj/projectile/bullet/a49234g11
@@ -252,7 +254,7 @@
 	wound_bonus = 2
 
 /obj/projectile/bullet/a556steyr
-	damage = 40
+	damage = 34
 	wound_bonus = 10
 
 /obj/projectile/bullet/a762svd
@@ -272,5 +274,5 @@
 */
 
 /obj/projectile/bullet/a276
-	damage = 80
+	damage = 48
 // [/HORIZON-ADD]

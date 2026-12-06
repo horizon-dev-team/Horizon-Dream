@@ -101,7 +101,7 @@
 
 	// Stats
 	semi_auto = FALSE
-	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/rhino
+	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/poppy
 	carry_weight = 3 KILOGRAMS
 
 	// Icons
@@ -130,7 +130,7 @@
 
 	// Stats
 	semi_auto = FALSE
-	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/poppy
+	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/rhino
 	carry_weight = 3 KILOGRAMS
 
 	// Icons

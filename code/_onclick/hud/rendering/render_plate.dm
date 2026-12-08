@@ -46,6 +46,7 @@
 	AddComponent(/datum/component/plane_hide_highest_offset)
 	color = list(0.9,0,0,0, 0,0.9,0,0, 0,0,0.9,0, 0,0,0,1, 0,0,0,0)
 	transform = matrix(1, 0, 0, 0, 1, -12) // [HORIZON-ADD] Shadow-Render
+	add_filter("multiz_depth", 1, gauss_blur_filter(0.6)) // [/HORIZON-ADD]
 
 ///Contains most things in the game world
 /atom/movable/screen/plane_master/rendering_plate/game_world

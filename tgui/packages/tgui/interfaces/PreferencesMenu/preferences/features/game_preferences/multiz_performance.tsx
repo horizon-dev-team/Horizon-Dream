@@ -7,8 +7,8 @@ export const multiz_performance: Feature<number> = {
     'How many Multi-Z levels are rendered before they start getting culled. Decrease this to improve performance in case of lag on multi-z maps.',
   component: createDropdownInput({
     [-1]: 'No Culling',
-    2: 'High',
-    1: 'Medium',
+    5: 'High', // [HORIZON-EDIT] Shadow-Render
+    3: 'Medium', // [/HORIZON-EDIT]
     0: 'Low',
   }),
 };

@@ -7,6 +7,7 @@
 	var/obj/item/gun/ballistic/automatic/pistol/gun = EASY_ALLOCATE()
 
 	attacker.put_in_active_hand(gun, forced = TRUE)
+	gun.safety_flags &= ~GUN_SAFETY_ENABLED
 	victim.forceMove(locate(attacker.x + 1, attacker.y, attacker.z))
 
 	var/expected_ammo = gun.magazine.max_ammo + 1
@@ -32,11 +33,15 @@
 
 	// Combat mode RMB click in melee range with bayonet -> bayonet stab
 	var/obj/item/knife/combat/knife = EASY_ALLOCATE()
-	gun.AddComponent(/datum/component/bayonet_attachable, starting_bayonet = knife)
+	// [HORIZON-EDIT] GunRework: explicitly add a lug to this test pistol.
+	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
+	mount.slots[ATTACHMENT_SLOT_BAYONET] = 1
+	TEST_ASSERT(mount.try_attach(knife), "Test bayonet could not be attached")
+	// [/HORIZON-EDIT]
 
 	attacker.set_combat_mode(TRUE)
 	click_wrapper(attacker, victim, list(RIGHT_CLICK = TRUE, BUTTON = RIGHT_CLICK))
-	TEST_ASSERT_NOTEQUAL(victim.get_brute_loss(), 0, "Victim did not take brute damage from being bayonet stabbed.")
+	TEST_ASSERT(victim.get_brute_loss() > gun.force, "Bayonet dealt only gun-bash damage instead of knife damage") // [HORIZON-EDIT] GunRework
 	victim.fully_heal()
 
 /// Test that bayonetted weapons can be used to butcher
@@ -50,8 +55,10 @@
 	butcher.set_combat_mode(TRUE)
 	var/obj/item/gun/energy/recharge/kinetic_accelerator/gun = EASY_ALLOCATE()
 	var/obj/item/knife/combat/knife = EASY_ALLOCATE()
-	var/datum/component/bayonet_attachable/bayonet = gun.GetComponent(/datum/component/bayonet_attachable)
-	bayonet.add_bayonet(knife)
+	// [HORIZON-EDIT] GunRework
+	var/datum/component/attachment_mount/mount = gun.GetComponent(/datum/component/attachment_mount)
+	TEST_ASSERT(mount.try_attach(knife), "Butchering bayonet could not be attached")
+	// [/HORIZON-EDIT]
 	var/datum/component/butchering/butcher_comp = knife.GetComponent(/datum/component/butchering)
 	butcher_comp.speed = 1 SECONDS
 

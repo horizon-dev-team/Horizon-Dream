@@ -5,7 +5,7 @@
 
 /obj/projectile
 	name = "projectile"
-	icon = 'icons/obj/weapons/guns/projectiles.dmi'
+	icon = '_horizon/icons/obj/items/guns/projectiles/projectiles.dmi' // [HORIZON-EDIT] GunRework - before 'icons/obj/weapons/guns/projectiles.dmi'
 	icon_state = "bullet"
 	abstract_type = /obj/projectile
 	density = FALSE
@@ -102,7 +102,7 @@
 	var/hit_threshhold = PROJECTILE_HIT_THRESHHOLD_LAYER
 
 	/// How many tiles we pass in a single SSprojectiles tick
-	var/speed = 1.25
+	var/speed = 2 // [HORIZON-EDIT] GunRework (before 1.25)
 
 	/// The current angle of the projectile. Initially null, so if the arg is missing from [/fire()], we can calculate it from firer and target as fallback.
 	var/angle
@@ -398,7 +398,7 @@
 		reagent_note = "REAGENTS: [pretty_string_from_reagent_list(reagents.reagent_list)]"
 
 	if(ismob(firer) && !do_not_log)
-		log_combat(firer, living_target, "shot", src, reagent_note)
+		SSprojectiles.queue_combat_log(firer, living_target, "shot", src, reagent_note)
 		return BULLET_ACT_HIT
 
 	if(isvehicle(firer))
@@ -408,11 +408,11 @@
 			logging_mobs = firing_vehicle.return_drivers()
 		if(!do_not_log)
 			for(var/mob/logged_mob as anything in logging_mobs)
-				log_combat(logged_mob, living_target, "shot", src, "from inside [firing_vehicle][logging_mobs.len > 1 ? " with multiple occupants" : null][reagent_note ? " and contained [reagent_note]" : null]")
+				SSprojectiles.queue_combat_log(logged_mob, living_target, "shot", src, "from inside [firing_vehicle][logging_mobs.len > 1 ? " with multiple occupants" : null][reagent_note ? " and contained [reagent_note]" : null]")
 		return BULLET_ACT_HIT
 
 	if(!do_not_log)
-		living_target.log_message("has been shot by [firer] with [src][reagent_note ? " containing [reagent_note]" : null]", LOG_ATTACK, color="orange")
+		SSprojectiles.queue_log(living_target, "has been shot by [firer] with [src][reagent_note ? " containing [reagent_note]" : null]", LOG_ATTACK, "orange")
 	return BULLET_ACT_HIT
 
 /obj/projectile/proc/vol_by_damage()
@@ -793,7 +793,7 @@
 		if (firer != original)
 			RegisterSignal(original, COMSIG_QDELETING, PROC_REF(original_deleted))
 	if (!log_override && firer && original && !do_not_log)
-		log_combat(firer, original, "fired at", src, "from [get_area_name(src, TRUE)]")
+		SSprojectiles.queue_combat_log(firer, original, "fired at", src, "from [get_area_name(src, TRUE)]")
 			//note: mecha projectile logging is handled in /obj/item/mecha_parts/mecha_equipment/weapon/action(). try to keep these messages roughly the sameish just for consistency's sake.
 	if (direct_target && (get_dist(direct_target, get_turf(src)) <= 1)) // point blank shots
 		impact(direct_target)

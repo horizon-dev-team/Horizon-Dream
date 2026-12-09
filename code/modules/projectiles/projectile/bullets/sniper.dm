@@ -144,3 +144,20 @@
 		if(damage_to_deal)
 			thing_to_break.take_damage(damage_to_deal, BRUTE, BULLET, FALSE)
 	return ..()
+
+// [HORIZON-ADD] GunRework
+/obj/projectile/bullet/ferromagnetic_lance
+	name = "ferromagnetic lance"
+	icon_state = "gauss"
+	damage = 70
+	armour_penetration = 60
+	knockdown = 2 SECONDS
+	speed = 4
+
+/obj/projectile/bullet/ferromagnetic_lance/on_hit(atom/target, blocked = 0, pierce_hit)
+	. = ..()
+	if(!ismovable(target) || !isliving(target) || blocked >= 100)
+		return
+	var/atom/movable/victim = target
+	victim.throw_at(get_edge_target_turf(victim, dir), 4, 2)
+// [/HORIZON-ADD]

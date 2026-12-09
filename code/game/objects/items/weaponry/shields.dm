@@ -61,6 +61,13 @@
 	if(.)
 		on_shield_block(owner, hitby, attack_text, damage, attack_type, damage_type)
 
+// [HORIZON-ADD] GunRework
+/obj/item/shield/get_extra_tooltip(mob/user)
+	var/healthpercent = clamp(round((atom_integrity/max_integrity) * 100, 1), 0, 100)
+	. += "<br><tr><td><b>Integrity:</b></td><td>[icon2html(DAMAGE_ICON_SET, user, "INTEGRITY")] [healthpercent]%</td></tr>"
+	. += "<tr><td>Block:</td><td>[icon2html(DAMAGE_ICON_SET, user, "BLOCK_CHANCE")] [block_chance]%</td></tr>"
+// [/HORIZON-ADD]
+
 /obj/item/shield/examine(mob/user)
 	. = ..()
 	var/healthpercent = round((atom_integrity/max_integrity) * 100, 1)
@@ -215,7 +222,7 @@
 	if(embedded_flash)
 		embedded_flash = new(src)
 		embedded_flash.set_light_flags(embedded_flash.light_flags | LIGHT_ATTACHED)
-		update_appearance(UPDATE_ICON)
+	update_appearance(UPDATE_ICON)
 
 /obj/item/shield/riot/flash/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	if(istype(arrived, /obj/item/assembly/flash/handheld))

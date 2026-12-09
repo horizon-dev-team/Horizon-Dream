@@ -228,3 +228,51 @@
 	desc = "doink!"
 	damage_type = BRUTE
 	icon_state = "paperball"
+
+// [HORIZON-ADD] GunRework
+/obj/projectile/bullet/a762
+	damage = 60
+	wound_falloff_tile = -2
+
+/obj/projectile/bullet/a556
+	damage = 32
+	armour_penetration = 5
+	wound_falloff_tile = -1
+
+/obj/projectile/bullet/a545
+	damage = 36
+	armour_penetration = 5
+	wound_falloff_tile = -1
+	wound_bonus = 0
+
+/obj/projectile/bullet/a545/ap
+	damage = 30
+	armour_penetration = 30
+
+/obj/projectile/bullet/a49234g11
+	damage = 41
+	wound_bonus = 2
+
+/obj/projectile/bullet/a556steyr
+	damage = 34
+	wound_bonus = 10
+
+/obj/projectile/bullet/a762svd
+	damage = 70
+	wound_bonus = 2
+	wound_falloff_tile = 0
+
+/obj/projectile/bullet/a762svd/ap
+	damage = 68
+	armour_penetration = 30
+
+/* [DISABLED] no gun uses the 7.62x51 / Arma marksman rifle set yet; re-enable together with the gun.
+/obj/projectile/bullet/a762x51
+	damage = 65
+	wound_bonus = 2
+	wound_falloff_tile = 0
+*/
+
+/obj/projectile/bullet/a276
+	damage = 48
+// [/HORIZON-ADD]

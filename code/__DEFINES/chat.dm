@@ -52,6 +52,12 @@
 #define fieldset_block(title, content, classes) ("<fieldset class='fieldset " + classes + "'><legend class='fieldset_legend'>" + title + "</legend>" + content + "</fieldset>")
 /// Makes a horizontal line with text in the middle
 #define separator_hr(str) ("<div class='separator'>" + str + "</div>")
+#define separator_hr_custom(str, class) ("<div class='separator " + class + "'>" + str + "</div>")
+/// Emboldens runechat messages
+#define RUNECHAT_BOLD(str) "+[str]+"
+/// Helper which creates a chat message which may have a tooltip in some contexts, but not others.
+#define conditional_tooltip(normal_text, tooltip_text, condition) ((condition) ? (span_tooltip(tooltip_text, normal_text)) : (normal_text))
+
 // [HORIZON-EDIT] STATUS_TWEAKS
 /// Self-check (check_self_for_injuries) tag colors.
 #define SELF_CHECK_BRUTE_COLOR "#ff4d4d"
@@ -60,7 +66,3 @@
 #define SELF_CHECK_BONE_COLOR "#b2b2b2"
 #define SELF_CHECK_MISSING_COLOR "#808080"
 // [HORIZON-ADD] STATUS_TWEAKS
-/// Emboldens runechat messages
-#define RUNECHAT_BOLD(str) "+[str]+"
-/// Helper which creates a chat message which may have a tooltip in some contexts, but not others.
-#define conditional_tooltip(normal_text, tooltip_text, condition) ((condition) ? (span_tooltip(tooltip_text, normal_text)) : (normal_text))

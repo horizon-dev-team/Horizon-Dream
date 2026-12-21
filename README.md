@@ -37,6 +37,10 @@ Space Station 13 — это наполненная паранойей ролев
 
 **Сборка tgstation напрямую в DreamMaker устарела и может привести к ошибкам**, таким как `'tgui.bundle.js': cannot find file`.
 
+## Horizon Dev-Assist Kit
+
+Для установки и обновления правил запустите [INSTALL_DEV_ASSIST_KIT.cmd](_horizon/tools/dev-assist-kit/INSTALL_DEV_ASSIST_KIT.cmd) (Windows) или `python _horizon/tools/dev-assist-kit/install-dev-assist-kit.py`. [Подробная инструкция](_horizon/tools/dev-assist-kit/README.md).
+
 ## Среда разработки
 
 [<img src="https://i.imgur.com/FMf8JBF.png" alt="Старт" width="150" align="left">](.github/guides/wip/coding.md)

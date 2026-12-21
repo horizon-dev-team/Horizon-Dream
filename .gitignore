@@ -256,3 +256,9 @@ define_sanity_output.txt
 # Running OpenDream locally
 tgstation.json
 rust_g64.dll
+
+# Horizon Dev-Assist Kit (project-local installation)
+/AGENTS.md
+/.agents/skills/
+/.horizon-dev-assist-kit/
+/.horizon-dev-assist-kit.json

@@ -126,7 +126,7 @@
 			playsound(src, get_dismember_sound(), 80, TRUE)
 			carbon_victim.visible_message(span_danger("[chassis] rips [carbon_victim]'s arms off!"), \
 						span_userdanger("[chassis] rips your arms off!"))
-			log_combat(source, carbon_victim, "removed both arms with a real clamp,", "[name]", "(COMBAT MODE: [uppertext(source.combat_mode)] (DAMTYPE: [uppertext(damtype)])")
+			log_combat(source, carbon_victim, "removed both arms with a real clamp,", "[name]", "(COMBAT MODE: [source.combat_mode ? "On" : "Off"] (DAMTYPE: [uppertext(damtype)])")
 			return ..()
 	var/armor_check = clamp(victim.run_armor_check(null, MELEE) / 3, 0, 100) //our target only benefits from a third of their armor. Because it's a huge ass clamp
 	victim.visible_message(span_danger("[chassis] squeezes [victim]!"), \
@@ -136,7 +136,7 @@
 	var/final_damage = isalien(victim) ? clamp_damage * 3 : clamp_damage
 	chassis.do_attack_animation(victim)
 	playsound(chassis, clampsound, 30, FALSE, -6)
-	victim.apply_damage(final_damage, BRUTE, blocked = armor_check, spread_damage = TRUE)
+	victim.apply_damage(final_damage, BRUTE, blocked = armor_check, damage_flags = DAMAGE_SPREAD)
 	return ..()
 
 //This is pretty much just for the death-ripley
